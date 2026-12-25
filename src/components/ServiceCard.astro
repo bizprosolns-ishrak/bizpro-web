@@ -1,0 +1,72 @@
+---
+import type { ServicePillar } from '@/data/services';
+import {
+  ArrowRight,
+  Check,
+  Code2,
+  Compass,
+  Layers,
+  Users,
+  Workflow,
+} from 'lucide-react';
+
+interface Props {
+  service: ServicePillar;
+}
+
+const { service } = Astro.props;
+
+const iconMap = {
+  compass: Compass,
+  layers: Layers,
+  users: Users,
+  workflow: Workflow,
+  code: Code2,
+};
+
+const IconComponent = iconMap[service.icon];
+---
+
+<article class="group flex h-full flex-col rounded-xl border border-border bg-white p-7 transition-colors duration-200 hover:border-teal/60">
+  <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-teal-tint text-teal-dark">
+    <IconComponent size={22} strokeWidth={1.85} aria-hidden="true" />
+  </div>
+
+  <h3 class="mt-5 text-[1.25rem] font-semibold text-navy">
+    <a href={service.href} class="hover:text-teal-dark transition-colors">
+      {service.name}
+    </a>
+  </h3>
+
+  <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
+    {service.summary}
+  </p>
+
+  <ul class="mt-5 space-y-2 border-t border-border/80 pt-5 text-[0.875rem] text-ink">
+    {service.highlights.map((item) => (
+      <li class="flex items-start gap-2.5">
+        <Check
+          size={16}
+          strokeWidth={2.2}
+          className="mt-0.5 shrink-0 text-teal"
+          aria-hidden="true"
+        />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-auto pt-6">
+    <a
+      href={service.href}
+      class="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-teal-dark transition-colors group-hover:text-navy"
+    >
+      <span>Explore {service.shortName}</span>
+      <ArrowRight
+        size={15}
+        className="transition-transform duration-150 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </a>
+  </div>
+</article>

@@ -1,0 +1,278 @@
+---
+import BrandLogo from '@/components/BrandLogo.astro';
+import { MAIN_NAV, SERVICE_NAV_ITEMS } from '@/data/site';
+import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const isActive = (href: string) => {
+  const cleanHref = href.replace(/\/+$/, '') || '/';
+  if (cleanHref === '/') return currentPath === '/';
+  return currentPath === cleanHref || currentPath.startsWith(`${cleanHref}/`);
+};
+
+const isServicesActive = SERVICE_NAV_ITEMS.some((item) => isActive(item.href));
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur-sm transition-shadow duration-200"
+>
+  <div class="container-site">
+    <div class="flex h-[74px] items-center justify-between gap-6">
+      <a
+        href="/"
+        aria-label="BizProSolution home"
+        class="inline-flex shrink-0 items-center rounded-md py-1"
+      >
+        <BrandLogo variant="primary" size="md" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+        {MAIN_NAV.map((item) =>
+          item.children ? (
+            <div class="relative" data-dropdown>
+              <button
+                type="button"
+                class={`inline-flex items-center gap-1 rounded-md px-3.5 py-2 text-[0.9375rem] font-medium transition-colors ${
+                  isServicesActive
+                    ? 'text-teal-dark bg-teal-tint/60'
+                    : 'text-ink hover:bg-surface hover:text-navy'
+                }`}
+                aria-expanded="false"
+                aria-controls="desktop-services-menu"
+                data-dropdown-trigger
+              >
+                <span>{item.label}</span>
+                <ChevronDown
+                  size={16}
+                  className="transition-transform duration-150"
+                  aria-hidden="true"
+                  data-dropdown-chevron
+                />
+              </button>
+
+              <div
+                id="desktop-services-menu"
+                data-dropdown-menu
+                hidden
+                class="absolute left-0 top-full z-50 mt-2 w-[360px] rounded-xl border border-border bg-white p-2 shadow-lg shadow-navy/8"
+              >
+                <div class="space-y-0.5">
+                  {item.children.map((child) => (
+                    <a
+                      href={child.href}
+                      class={`block rounded-lg px-3.5 py-2.5 transition-colors ${
+                        isActive(child.href)
+                          ? 'bg-teal-tint/70 text-navy'
+                          : 'hover:bg-surface'
+                      }`}
+                    >
+                      <span class="block text-[0.9rem] font-semibold text-navy">
+                        {child.label}
+                      </span>
+                      {child.description && (
+                        <span class="mt-0.5 block text-[0.8125rem] leading-snug text-muted">
+                          {child.description}
+                        </span>
+                      )}
+                    </a>
+                  ))}
+                </div>
+                <div class="mt-2 border-t border-border pt-2 px-3.5 pb-1.5">
+                  <a
+                    href="/contact"
+                    class="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-teal-dark hover:text-navy transition-colors"
+                  >
+                    <span>Discuss your requirements</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class={`rounded-md px-3.5 py-2 text-[0.9375rem] font-medium transition-colors ${
+                isActive(item.href)
+                  ? 'text-teal-dark bg-teal-tint/60'
+                  : 'text-ink hover:bg-surface hover:text-navy'
+              }`}
+            >
+              {item.label}
+            </a>
+          )
+        )}
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden items-center gap-4 lg:flex">
+        <a
+          href="/contact"
+          class={`text-[0.9375rem] font-medium transition-colors ${
+            isActive('/contact') ? 'text-teal-dark' : 'text-ink hover:text-navy'
+          }`}
+        >
+          Contact
+        </a>
+        <a href="/contact#enquiry-form" class="btn-primary !py-2.5 !px-4 !text-[0.875rem]">
+          Book a Consultation
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-navy transition-colors hover:bg-surface lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        data-mobile-toggle
+      >
+        <span data-icon-open>
+          <Menu size={20} aria-hidden="true" />
+        </span>
+        <span data-icon-close class="hidden">
+          <X size={20} aria-hidden="true" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-border bg-white lg:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="container-site py-5 space-y-1">
+      <a
+        href="/about"
+        class="block rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-surface hover:text-navy"
+      >
+        About Us
+      </a>
+
+      <details class="group" open={isServicesActive}>
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-surface hover:text-navy">
+          <span>Services</span>
+          <ChevronDown
+            size={16}
+            className="text-muted transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <div class="mt-1 space-y-0.5 pl-4 border-l-2 border-border ml-4">
+          {SERVICE_NAV_ITEMS.map((child) => (
+            <a
+              href={child.href}
+              class={`block rounded-md px-3 py-2 text-[0.875rem] font-medium transition-colors ${
+                isActive(child.href)
+                  ? 'text-teal-dark bg-teal-tint/60'
+                  : 'text-muted hover:bg-surface hover:text-navy'
+              }`}
+            >
+              {child.label}
+            </a>
+          ))}
+        </div>
+      </details>
+
+      <a
+        href="/industries"
+        class="block rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-surface hover:text-navy"
+      >
+        Industries
+      </a>
+      <a
+        href="/case-studies"
+        class="block rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-surface hover:text-navy"
+      >
+        Case Studies
+      </a>
+      <a
+        href="/insights"
+        class="block rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-surface hover:text-navy"
+      >
+        Insights
+      </a>
+      <a
+        href="/contact"
+        class="block rounded-lg px-3 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-surface hover:text-navy"
+      >
+        Contact Us
+      </a>
+
+      <div class="pt-4 mt-3 border-t border-border">
+        <a href="/contact#enquiry-form" class="btn-primary w-full">
+          Book a Consultation
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
+  const trigger = dropdown?.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+  const menu = dropdown?.querySelector<HTMLElement>('[data-dropdown-menu]');
+  const chevron = dropdown?.querySelector<SVGElement>('[data-dropdown-chevron]');
+
+  const mobileToggle = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+  const mobileDrawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = mobileToggle?.querySelector<HTMLElement>('[data-icon-open]');
+  const iconClose = mobileToggle?.querySelector<HTMLElement>('[data-icon-close]');
+
+  function setDropdownOpen(open: boolean) {
+    if (!trigger || !menu) return;
+    trigger.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    if (chevron) {
+      chevron.style.transform = open ? 'rotate(180deg)' : '';
+    }
+  }
+
+  function setMobileOpen(open: boolean) {
+    if (!mobileToggle || !mobileDrawer) return;
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    mobileDrawer.hidden = !open;
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  }
+
+  trigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+    setDropdownOpen(!isOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (dropdown && !dropdown.contains(e.target as Node)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setDropdownOpen(false);
+      setMobileOpen(false);
+    }
+  });
+
+  mobileToggle?.addEventListener('click', () => {
+    const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+    setMobileOpen(!isOpen);
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!header) return;
+      header.classList.toggle('shadow-sm', window.scrollY > 12);
+    },
+    { passive: true }
+  );
+</script>

@@ -1,0 +1,9 @@
+---
+import ServicePageTemplate from '@/components/ServicePageTemplate.astro';
+import { getServiceBySlug } from '@/data/services';
+
+const service = getServiceBySlug('crm');
+if (!service) throw new Error('Missing crm service definition');
+---
+
+<ServicePageTemplate service={service} />

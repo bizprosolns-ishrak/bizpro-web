@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="BizProSolution — Smart Solutions. Better Business.">
+  <rect width="1200" height="630" fill="#142D4E"/>
+  <rect y="618" width="1200" height="12" fill="#087E83"/>
+  <!-- Subtle architectural lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+  <!-- BP Monogram -->
+  <g transform="translate(96, 150) scale(1.65)">
+    <rect width="64" height="64" rx="14" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M13 18H23.5C27.09 18 30 20.686 30 24C30 26.6 28.25 28.8 25.8 29.65C28.85 30.35 31.2 33.05 31.2 36.4C31.2 40.6 27.9 44 23.8 44H13V18Z" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M13 30H24.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+    <path d="M38 44V18H45.2C49.066 18 52.2 21.134 52.2 25C52.2 28.866 49.066 32 45.2 32H38" stroke="#5AC2C6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="44.2" y="38.2" width="7.2" height="7.2" rx="1.6" fill="#5AC2C6"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="96" y="346" font-family="Inter, Manrope, system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF" letter-spacing="-1.5">
+    BizPro<tspan fill="#5AC2C6" font-weight="500">Solution</tspan>
+  </text>
+  <!-- Tagline -->
+  <text x="96" y="408" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="30" font-weight="500" fill="#DCE3EC">
+    Smart Solutions. Better Business.
+  </text>
+  <!-- Subtitle -->
+  <text x="96" y="472" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" fill="#9FB2C9">
+    Business Consultancy  ·  ERP &amp; CRM Solutions  ·  Automation  ·  Custom Software
+  </text>
+  <text x="96" y="560" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" fill="#5AC2C6" font-weight="600">
+    bizprosolution.com
+  </text>
+</svg>

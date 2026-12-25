@@ -1,0 +1,54 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: 'left' | 'center';
+  theme?: 'light' | 'dark';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = 'left',
+  theme = 'light',
+  class: className = '',
+} = Astro.props;
+
+const isCenter = align === 'center';
+const isDark = theme === 'dark';
+---
+
+<div class={`${isCenter ? 'mx-auto text-center max-w-2xl' : 'max-w-2xl'} ${className}`}>
+  {eyebrow && (
+    <p
+      class={`eyebrow mb-3 ${
+        isDark ? '!text-teal-light' : ''
+      } ${isCenter ? 'justify-center' : ''}`}
+    >
+      <span
+        class={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-teal-light' : 'bg-teal'}`}
+        aria-hidden="true"
+      />
+      <span>{eyebrow}</span>
+    </p>
+  )}
+  <h2
+    class={`text-[1.75rem] sm:text-[2rem] md:text-[2.25rem] font-bold leading-[1.18] tracking-[-0.025em] ${
+      isDark ? 'text-white' : 'text-navy'
+    }`}
+  >
+    {title}
+  </h2>
+  {description && (
+    <p
+      class={`mt-4 text-[1rem] md:text-[1.0625rem] leading-[1.65] ${
+        isDark ? 'text-white/75' : 'text-muted'
+      }`}
+    >
+      {description}
+    </p>
+  )}
+</div>

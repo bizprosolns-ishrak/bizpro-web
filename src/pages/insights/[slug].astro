@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CTA from '@/components/CTA.astro';
+import { buildBreadcrumbSchema } from '@/lib/seo';
+import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      params: { slug: post.id },
+      props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.publishDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Insights', url: '/insights' },
+  { name: post.data.title, url: `/insights/${post.id}` },
+];
+---
+
+<MainLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={`/insights/${post.id}`}
+  ogType="article"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <article class="bg-white py-14 md:py-20">
+    <div class="container-site max-w-3xl">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <span class="inline-block rounded-md bg-teal-tint px-2.5 py-1 text-[0.75rem] font-semibold text-teal-dark">
+        {post.data.category}
+      </span>
+
+      <h1 class="mt-4 text-[2rem] sm:text-[2.5rem] font-bold leading-[1.16] tracking-[-0.025em] text-navy">
+        {post.data.title}
+      </h1>
+
+      <p class="mt-4 text-[1.0625rem] leading-relaxed text-muted">
+        {post.data.description}
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-5 border-y border-border py-4 text-[0.85rem] text-muted">
+        <span class="font-medium text-navy">{post.data.author}</span>
+        <span class="inline-flex items-center gap-1.5">
+          <Calendar size={14} aria-hidden="true" />
+          <time datetime={post.data.publishDate.toISOString()}>{formattedDate}</time>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <Clock size={14} aria-hidden="true" />
+          <span>{post.data.readTime}</span>
+        </span>
+      </div>
+
+      <div class="prose-bps mt-8">
+        <Content />
+      </div>
+
+      <div class="mt-12 border-t border-border pt-7">
+        <a
+          href="/insights"
+          class="inline-flex items-center gap-1.5 text-[0.9rem] font-semibold text-teal-dark hover:text-navy transition-colors"
+        >
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>Back to all insights</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <CTA
+    title="Would you like to discuss this topic for your business?"
+    description="Request a practical consultation with BizProSolution to review your workflows, systems, or automation priorities."
+  />
+</MainLayout>

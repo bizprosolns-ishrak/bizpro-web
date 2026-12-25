@@ -1,0 +1,112 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CTA from '@/components/CTA.astro';
+import { INDUSTRIES } from '@/data/industries';
+import { buildBreadcrumbSchema } from '@/lib/seo';
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  Calculator,
+  Check,
+  Factory,
+  Store,
+  Truck,
+} from 'lucide-react';
+
+const iconMap = {
+  building: Building2,
+  truck: Truck,
+  factory: Factory,
+  store: Store,
+  briefcase: Briefcase,
+  calculator: Calculator,
+};
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Industries', url: '/industries' },
+];
+---
+
+<MainLayout
+  title="Industries Served"
+  description="Explore how BizProSolution supports SMEs, wholesale and distribution, manufacturing, retail, B2B services, and finance teams with practical consultancy and technology."
+  canonicalPath="/industries"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <section class="relative border-b border-border bg-white overflow-hidden">
+    <div class="architectural-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+    <div class="container-site relative py-14 md:py-20">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="max-w-3xl">
+        <p class="eyebrow mb-4">
+          <span class="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+          <span>Industries</span>
+        </p>
+        <h1 class="text-[2rem] sm:text-[2.625rem] font-bold leading-[1.14] tracking-[-0.025em] text-navy">
+          Operational solutions tailored to real business models
+        </h1>
+        <p class="mt-5 text-[1.0625rem] leading-[1.68] text-muted">
+          Different industries carry different control, inventory, billing, and follow-up pressures. Below are the core operating environments where our consultancy and ERP/CRM services add immediate clarity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface py-16 md:py-24">
+    <div class="container-site">
+      <div class="grid gap-6 lg:grid-cols-2">
+        {INDUSTRIES.map((sector) => {
+          const IconComponent = iconMap[sector.icon];
+          return (
+            <article class="flex h-full flex-col rounded-xl border border-border bg-white p-7 sm:p-8">
+              <div class="flex items-center gap-3.5">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-tint text-teal-dark">
+                  <IconComponent size={21} strokeWidth={1.85} aria-hidden="true" />
+                </span>
+                <h2 class="text-[1.3125rem] font-bold text-navy">{sector.name}</h2>
+              </div>
+
+              <p class="mt-4 text-[0.95rem] leading-relaxed text-muted">{sector.summary}</p>
+
+              <div class="mt-6 border-t border-border pt-5">
+                <p class="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-navy">
+                  Typical Operational Priorities
+                </p>
+                <ul class="mt-3 space-y-2 text-[0.9rem] text-ink">
+                  {sector.typicalChallenges.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <Check size={16} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-auto pt-6">
+                <div class="flex flex-wrap gap-2">
+                  {sector.relevantServices.map((svc) => (
+                    <a
+                      href={svc.href}
+                      class="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-navy hover:border-teal hover:text-teal-dark transition-colors"
+                    >
+                      <span>{svc.label}</span>
+                      <ArrowRight size={13} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Operate in another sector with complex workflows?"
+    description="Share how your team currently handles sales, operations, or reporting, and we will advise honestly whether our approach is a strong fit."
+  />
+</MainLayout>

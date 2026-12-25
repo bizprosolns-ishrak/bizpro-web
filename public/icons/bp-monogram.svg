@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="BizProSolution monogram">
+  <rect width="64" height="64" rx="14" fill="#142D4E"/>
+  <path d="M13 18H23.5C27.09 18 30 20.686 30 24C30 26.6 28.25 28.8 25.8 29.65C28.85 30.35 31.2 33.05 31.2 36.4C31.2 40.6 27.9 44 23.8 44H13V18Z" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M13 30H24.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+  <path d="M38 44V18H45.2C49.066 18 52.2 21.134 52.2 25C52.2 28.866 49.066 32 45.2 32H38" stroke="#5AC2C6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44.2" y="38.2" width="7.2" height="7.2" rx="1.6" fill="#087E83"/>
+</svg>

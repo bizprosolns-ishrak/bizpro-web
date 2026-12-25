@@ -1,0 +1,61 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+import { buildBreadcrumbSchema } from '@/lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Cookie Notice', url: '/cookies' },
+];
+---
+
+<MainLayout
+  title="Cookie & Privacy Notice"
+  description="Details on cookies, browser storage, and security verification on bizprosolution.com."
+  canonicalPath="/cookies"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <article class="bg-white py-14 md:py-20">
+    <div class="container-site max-w-3xl">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow mb-3">Legal</p>
+      <h1 class="text-[2rem] sm:text-[2.5rem] font-bold text-navy">Cookie &amp; Privacy Notice</h1>
+      <p class="mt-3 text-[0.875rem] text-muted">
+        Last updated: [Date — confirm before launch]
+      </p>
+
+      <div class="prose-bps mt-8">
+        <p>
+          BizProSolution aims to keep <a href={SITE.domain}>{SITE.domain}</a> lightweight, fast, and respectful of visitor privacy.
+        </p>
+
+        <h2>1. Advertising &amp; Tracking Cookies</h2>
+        <p>
+          By default, this website does <strong>not</strong> load third-party advertising trackers, behavioral profiling pixels, or cross-site marketing cookies.
+        </p>
+
+        <h2>2. Strictly Necessary Storage &amp; Security</h2>
+        <ul>
+          <li>
+            <strong>Duplicate-submission guard (<code>sessionStorage</code>):</strong> When you submit the enquiry form, your browser temporarily stores a short-lived local hash (cleared when the tab closes) strictly to help prevent accidental double submissions.
+          </li>
+          <li>
+            <strong>Anti-spam verification:</strong> When Cloudflare Turnstile is enabled on the contact form, Cloudflare may set strictly necessary security tokens to distinguish human visitors from automated bots.
+          </li>
+        </ul>
+
+        <h2>3. Managing Browser Storage</h2>
+        <p>
+          You can control or clear cookies and site storage at any time through your browser settings. Disabling strictly necessary security verification may prevent the contact form from submitting; in that case you may email{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly.
+        </p>
+
+        <h2>4. Updates to This Notice</h2>
+        <p>
+          If privacy-friendly analytics or additional interactive services are introduced in the future, this notice will be updated to explain what data is processed and, where required, seek appropriate consent beforehand.
+        </p>
+      </div>
+    </div>
+  </article>
+</MainLayout>

@@ -1,0 +1,124 @@
+---
+import BrandLogo from '@/components/BrandLogo.astro';
+import { FOOTER_LINKS, SITE } from '@/data/site';
+import { Mail, Globe, MapPin, Phone } from 'lucide-react';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-navy-dark text-white">
+  <div class="container-site py-16 md:py-20">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-5">
+        <a href="/" aria-label="BizProSolution home" class="inline-flex">
+          <BrandLogo variant="inverted" size="md" />
+        </a>
+        <p class="text-[0.9375rem] leading-relaxed text-white/75 max-w-sm">
+          {SITE.tagline} Business consultancy and practical technology solutions supporting SMEs and growing organizations in Bangladesh and international markets.
+        </p>
+        <div class="space-y-2.5 pt-1 text-[0.875rem] text-white/75">
+          <a
+            href={`mailto:${SITE.contact.email}`}
+            class="flex items-center gap-2.5 hover:text-white transition-colors"
+          >
+            <Mail size={15} className="shrink-0 text-teal-light" aria-hidden="true" />
+            <span>{SITE.contact.email}</span>
+          </a>
+          <div class="flex items-center gap-2.5">
+            <Globe size={15} className="shrink-0 text-teal-light" aria-hidden="true" />
+            <span>{SITE.contact.serviceArea}</span>
+          </div>
+          <div class="flex items-start gap-2.5 text-white/60">
+            <Phone size={15} className="shrink-0 mt-0.5 text-teal-light/80" aria-hidden="true" />
+            <span>{SITE.contact.phonePlaceholder}</span>
+          </div>
+          <div class="flex items-start gap-2.5 text-white/60">
+            <MapPin size={15} className="shrink-0 mt-0.5 text-teal-light/80" aria-hidden="true" />
+            <span>{SITE.contact.addressPlaceholder}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="lg:col-span-3">
+        <h2 class="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-teal-light">
+          Services
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-[0.9rem]">
+          {FOOTER_LINKS.services.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-white/75 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="lg:col-span-2">
+        <h2 class="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-teal-light">
+          Company
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-[0.9rem]">
+          {FOOTER_LINKS.company.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-white/75 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Legal & Future Portals -->
+      <div class="lg:col-span-3 space-y-7">
+        <div>
+          <h2 class="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-teal-light">
+            Legal
+          </h2>
+          <ul class="mt-4 space-y-2.5 text-[0.9rem]">
+            {FOOTER_LINKS.legal.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-white/75 hover:text-white transition-colors"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-4">
+          <p class="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-white/65">
+            Planned Client Portals
+          </p>
+          <ul class="mt-2.5 space-y-1.5 text-[0.8125rem] text-white/60">
+            {SITE.futurePortals.map((portal) => (
+              <li class="flex items-center justify-between gap-2">
+                <span>{portal.domain}</span>
+                <span class="rounded bg-white/10 px-1.5 py-0.5 text-[0.6875rem] font-medium text-teal-light">
+                  {portal.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/12 pt-8 text-[0.8125rem] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {currentYear} {SITE.name}. All rights reserved.</p>
+      <p>Business Consultancy &amp; Technology Solutions · bizprosolution.com</p>
+    </div>
+  </div>
+</footer>

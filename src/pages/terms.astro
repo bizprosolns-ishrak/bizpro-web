@@ -1,0 +1,64 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+import { buildBreadcrumbSchema } from '@/lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Terms of Service', url: '/terms' },
+];
+---
+
+<MainLayout
+  title="Terms of Service"
+  description="Terms governing the use of the BizProSolution corporate website."
+  canonicalPath="/terms"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <article class="bg-white py-14 md:py-20">
+    <div class="container-site max-w-3xl">
+      <Breadcrumbs items={breadcrumbs} />
+      <p class="eyebrow mb-3">Legal</p>
+      <h1 class="text-[2rem] sm:text-[2.5rem] font-bold text-navy">Terms of Service</h1>
+      <p class="mt-3 text-[0.875rem] text-muted">
+        Last updated: [Date — confirm before launch]
+      </p>
+
+      <div class="prose-bps mt-8">
+        <p>
+          By accessing <a href={SITE.domain}>{SITE.domain}</a>, you agree to these Terms of Service. If you do not agree, please discontinue use of the website.
+        </p>
+
+        <h2>1. Informational Purpose</h2>
+        <p>
+          Content on this website is provided for general business information regarding BizProSolution’s consultancy, ERP, CRM, automation, and software services. Submitting an enquiry does not establish a client relationship, service-level agreement, or binding engagement. Formal engagements are governed by separate written agreements.
+        </p>
+
+        <h2>2. Acceptable Use</h2>
+        <p>You agree not to misuse the website or its enquiry endpoint, including attempting to introduce malicious code, bypass security or rate-limiting controls, submit automated spam, or scrape restricted endpoints.</p>
+
+        <h2>3. Intellectual Property</h2>
+        <p>
+          Unless otherwise noted, the BizProSolution name, BP monogram, design elements, copy, and articles published on this website are the property of BizProSolution and may not be reproduced commercially without prior written permission.
+        </p>
+
+        <h2>4. External Links &amp; Future Applications</h2>
+        <p>
+          References to planned subdomains or future applications (such as ERP, CRM, or support portals) are informational only. Any future software products will carry their own separate terms and access controls.
+        </p>
+
+        <h2>5. Disclaimers &amp; Liability</h2>
+        <p>
+          We make reasonable efforts to keep website information accurate and up to date, but provide the site “as is” without warranties of uninterrupted availability or completeness. To the extent permitted by applicable law, BizProSolution is not liable for indirect losses arising from reliance on general website content.
+        </p>
+
+        <h2>6. Governing Law &amp; Contact</h2>
+        <p>
+          Governing jurisdiction and legal entity details: [To be confirmed prior to public launch]. Questions regarding these terms may be directed to{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </article>
+</MainLayout>

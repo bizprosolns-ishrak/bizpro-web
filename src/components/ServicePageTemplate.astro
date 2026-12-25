@@ -1,0 +1,229 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import CTA from '@/components/CTA.astro';
+import { SERVICES, type ServicePillar } from '@/data/services';
+import { buildBreadcrumbSchema, buildServiceSchema } from '@/lib/seo';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Check,
+  Code2,
+  Compass,
+  FileCheck2,
+  Layers,
+  Target,
+  Users,
+  Workflow,
+} from 'lucide-react';
+
+interface Props {
+  service: ServicePillar;
+}
+
+const { service } = Astro.props;
+
+const iconMap = {
+  compass: Compass,
+  layers: Layers,
+  users: Users,
+  workflow: Workflow,
+  code: Code2,
+};
+
+const HeroIcon = iconMap[service.icon];
+const relatedServices = SERVICES.filter((s) => s.slug !== service.slug);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: service.name, url: service.href },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildServiceSchema({
+    name: service.name,
+    description: service.summary,
+    url: service.href,
+    serviceType: service.serviceType,
+  }),
+];
+---
+
+<MainLayout
+  title={service.name}
+  description={service.summary}
+  canonicalPath={service.href}
+  schemas={schemas}
+>
+  <!-- Service Hero -->
+  <section class="relative border-b border-border bg-white overflow-hidden">
+    <div class="architectural-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+    <div class="container-site relative py-14 md:py-20">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8">
+          <p class="eyebrow mb-4">
+            <span class="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+            <span>Core Service</span>
+          </p>
+          <h1 class="text-[2rem] sm:text-[2.625rem] font-bold leading-[1.14] tracking-[-0.025em] text-navy">
+            {service.heroTitle}
+          </h1>
+          <p class="mt-5 max-w-2xl text-[1.0625rem] leading-[1.68] text-muted">
+            {service.heroDescription}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3.5">
+            <a href="/contact#enquiry-form" class="btn-primary">
+              <span>Discuss {service.shortName}</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#capabilities" class="btn-outline">
+              View Capabilities
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="rounded-xl border border-border bg-white p-6 shadow-sm shadow-navy/5">
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-navy text-white">
+              <HeroIcon size={24} strokeWidth={1.8} aria-hidden="true" />
+            </div>
+            <p class="mt-4 font-display text-[1.05rem] font-bold text-navy">
+              {service.tagline}
+            </p>
+            <ul class="mt-4 space-y-2 border-t border-border pt-4 text-[0.875rem] text-ink">
+              {service.highlights.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Check size={16} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common Challenges Addressed -->
+  <section class="bg-surface py-16 md:py-20">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Signs You Need This"
+        title={`Common challenges our ${service.name.toLowerCase()} addresses`}
+      />
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        {service.challenges.map((challenge) => (
+          <div class="flex items-start gap-3.5 rounded-xl border border-border bg-white p-6">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-tint text-teal-dark">
+              <AlertTriangle size={18} strokeWidth={1.85} aria-hidden="true" />
+            </span>
+            <p class="text-[0.95rem] leading-relaxed text-ink">{challenge}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Grid -->
+  <section id="capabilities" class="bg-white py-16 md:py-24 scroll-mt-24">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Capabilities"
+        title={`What is included in ${service.name}`}
+        description="Every engagement is scoped around your actual operational priorities—no unnecessary modules or inflated complexity."
+      />
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {service.capabilities.map((cap, idx) => (
+          <div class="rounded-xl border border-border bg-white p-6 sm:p-7">
+            <span class="font-display text-[0.8125rem] font-bold text-teal-dark">
+              0{idx + 1}
+            </span>
+            <h3 class="mt-2 text-[1.125rem] font-semibold text-navy">{cap.title}</h3>
+            <p class="mt-2.5 text-[0.9125rem] leading-relaxed text-muted">{cap.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables & Ideal Fit -->
+  <section class="bg-surface py-16 md:py-20 border-y border-border">
+    <div class="container-site">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="rounded-xl border border-border bg-white p-7 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-tint text-teal-dark">
+              <FileCheck2 size={20} strokeWidth={1.85} aria-hidden="true" />
+            </span>
+            <h2 class="text-[1.375rem] font-bold text-navy">Typical Deliverables</h2>
+          </div>
+          <ul class="mt-6 space-y-3 text-[0.9375rem] text-ink">
+            {service.deliverables.map((item) => (
+              <li class="flex items-start gap-3">
+                <Check size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-border bg-white p-7 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-navy text-white">
+              <Target size={20} strokeWidth={1.85} aria-hidden="true" />
+            </span>
+            <h2 class="text-[1.375rem] font-bold text-navy">Best Suited For</h2>
+          </div>
+          <ul class="mt-6 space-y-3 text-[0.9375rem] text-ink">
+            {service.idealFor.map((item) => (
+              <li class="flex items-start gap-3">
+                <Check size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="container-site">
+      <h2 class="text-[1.5rem] font-bold text-navy">Explore related services</h2>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {relatedServices.map((rel) => (
+          <a
+            href={rel.href}
+            class="group flex flex-col justify-between rounded-xl border border-border bg-surface/60 p-5 transition-colors hover:border-teal/60 hover:bg-white"
+          >
+            <div>
+              <h3 class="text-[1rem] font-semibold text-navy group-hover:text-teal-dark transition-colors">
+                {rel.name}
+              </h3>
+              <p class="mt-1.5 text-[0.85rem] leading-snug text-muted">{rel.tagline}</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-teal-dark">
+              Learn more
+              <ArrowRight size={14} aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title={`Plan your ${service.shortName.toLowerCase()} roadmap with clarity`}
+    description="Share your current operational challenges and goals. We will respond with practical next steps and arrange an introductory consultation."
+    primaryLabel="Request a Consultation"
+    secondaryLabel="Contact Us"
+    secondaryHref="/contact"
+  />
+</MainLayout>

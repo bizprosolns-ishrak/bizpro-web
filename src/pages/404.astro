@@ -1,0 +1,33 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+---
+
+<MainLayout
+  title="Page Not Found"
+  description="The requested page could not be found on BizProSolution."
+  canonicalPath="/404"
+  noIndex={true}
+>
+  <section class="bg-surface py-24 md:py-32">
+    <div class="container-site max-w-2xl text-center">
+      <p class="eyebrow justify-center mb-4">Error 404</p>
+      <h1 class="text-[2.25rem] sm:text-[3rem] font-bold text-navy leading-tight">
+        We couldn’t find that page
+      </h1>
+      <p class="mt-4 text-[1.0625rem] leading-relaxed text-muted">
+        The link may be outdated or the page may have moved. You can return to the homepage or contact us directly if you were looking for something specific.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3.5">
+        <a href="/" class="btn-primary">
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>Back to Home</span>
+        </a>
+        <a href="/contact" class="btn-outline">
+          <span>Contact Us</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,548 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Hero from '@/components/Hero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTA from '@/components/CTA.astro';
+import { SERVICES } from '@/data/services';
+import { INDUSTRIES } from '@/data/industries';
+import { HOMEPAGE_FAQS } from '@/data/faq';
+import { buildFAQSchema } from '@/lib/seo';
+import {
+  AlertCircle,
+  ArrowRight,
+  BarChart3,
+  Briefcase,
+  Building2,
+  Calculator,
+  Check,
+  Clock,
+  Compass,
+  Factory,
+  FileSpreadsheet,
+  GitBranch,
+  Layers,
+  MessageSquareOff,
+  Scale,
+  ShieldCheck,
+  Store,
+  TrendingUp,
+  Truck,
+  Users,
+  Wrench,
+} from 'lucide-react';
+
+const challenges = [
+  {
+    icon: FileSpreadsheet,
+    title: 'Fragmented Spreadsheets & Manual Entry',
+    description:
+      'Critical business figures scattered across multiple files lead to duplicate entry, version confusion, and avoidable errors.',
+  },
+  {
+    icon: GitBranch,
+    title: 'Disconnected Sales & Accounts',
+    description:
+      'When invoicing, stock updates, and accounting sit in separate tools, teams spend days reconciling basic numbers.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Limited Management Visibility',
+    description:
+      'Business owners need clear snapshots of sales performance, inventory value, receivables, and operating bottlenecks—not guesswork.',
+  },
+  {
+    icon: Clock,
+    title: 'Slow Reporting & Approval Cycles',
+    description:
+      'Manual weekly summaries and informal email approvals delay decisions and hide where work is stalled.',
+  },
+  {
+    icon: MessageSquareOff,
+    title: 'Missed Customer Follow-Ups',
+    description:
+      'Leads tracked in personal phones and chat threads fall through the cracks, eroding conversion rates and client trust.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Systems That Stall Growth',
+    description:
+      'Informal processes that worked with a small team quickly break down across new branches, warehouses, or markets.',
+  },
+];
+
+const consultancyCapabilities = [
+  'Business process analysis & bottleneck mapping',
+  'Operational improvement & workflow standardization',
+  'Approval controls & role responsibility clarity',
+  'Management KPIs & practical reporting design',
+  'ERP/CRM readiness & phased roadmap planning',
+];
+
+const techCapabilities = [
+  'ERP consultation, configuration & implementation',
+  'CRM pipeline, lead & follow-up setup',
+  'Workflow, data & reporting automation',
+  'Custom ERP modules & CRM customization',
+  'Internal web applications & API integrations',
+];
+
+const erpModules = [
+  'ERP consultation & requirements scoping',
+  'Sales, quotations & invoicing workflows',
+  'Multi-location inventory management',
+  'Accounting integration & reconciliation',
+  'Financial & management reporting',
+  'Targeted ERP customization',
+];
+
+const crmModules = [
+  'Centralized customer & account records',
+  'Structured lead capture & assignment',
+  'Customizable sales pipeline stages',
+  'Follow-up schedules & activity reminders',
+  'Customer relationship history tracking',
+  'Sales conversion & pipeline reporting',
+];
+
+const methodologySteps = [
+  {
+    step: '01',
+    title: 'Discovery & Assessment',
+    description:
+      'We review current workflows, operational pain points, data readiness, and team priorities with key stakeholders.',
+  },
+  {
+    step: '02',
+    title: 'Solution Design',
+    description:
+      'We map practical improvements and define system scope—recommending configuration, automation, or custom build only where justified.',
+  },
+  {
+    step: '03',
+    title: 'Implementation & Configuration',
+    description:
+      'We configure modules, prepare clean data templates, align controls, and build agreed workflows in structured milestones.',
+  },
+  {
+    step: '04',
+    title: 'Testing, Training & Rollout',
+    description:
+      'Teams validate real scenarios before launch, backed by clear documentation and role-focused onboarding.',
+  },
+  {
+    step: '05',
+    title: 'Support & Optimization',
+    description:
+      'After go-live, we help stabilize adoption, refine reporting, and plan practical next-phase enhancements.',
+  },
+];
+
+const whyChoose = [
+  {
+    icon: Compass,
+    title: 'Business Before Software',
+    description:
+      'We diagnose the underlying operational problem first, so technology strengthens disciplined processes instead of digitizing confusion.',
+  },
+  {
+    icon: Scale,
+    title: 'Practical, Phased Rollouts',
+    description:
+      'We avoid overwhelming big-bang deployments. Start with high-impact workflows, prove adoption, and expand at a pace your team can sustain.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Transparent Communication',
+    description:
+      'Clear scopes, honest trade-offs, plain business language, and no inflated promises or unnecessary features.',
+  },
+  {
+    icon: Wrench,
+    title: 'Built to Scale Cleanly',
+    description:
+      'Solutions and web architecture are structured cleanly so your systems remain maintainable as headcount, branches, or markets grow.',
+  },
+];
+
+const industryIcons = {
+  building: Building2,
+  truck: Truck,
+  factory: Factory,
+  store: Store,
+  briefcase: Briefcase,
+  calculator: Calculator,
+};
+---
+
+<MainLayout
+  title="BizProSolution — Business Consultancy & Technology Solutions"
+  description="BizProSolution partners with SMEs and growing organizations in Bangladesh and international markets for business consultancy, ERP and CRM implementation, automation, and custom software."
+  canonicalPath="/"
+  schemas={[buildFAQSchema(HOMEPAGE_FAQS)]}
+>
+  <!-- 2. Hero Section -->
+  <Hero />
+
+  <!-- 3. Business Challenges We Solve -->
+  <section class="bg-surface py-16 md:py-24" aria-labelledby="challenges-heading">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Operational Challenges"
+        title="Business problems we help you solve"
+        description="Growing organizations rarely fail for lack of effort. More often, fragmented tools, unclear workflows, and delayed reporting hold teams back."
+      />
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {challenges.map((item) => {
+          const IconComponent = item.icon;
+          return (
+            <div class="rounded-xl border border-border bg-white p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-tint text-teal-dark">
+                <IconComponent size={20} strokeWidth={1.85} aria-hidden="true" />
+              </div>
+              <h3 class="mt-4 text-[1.0625rem] font-semibold text-navy">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-[0.9125rem] leading-relaxed text-muted">
+                {item.description}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Core Service Categories -->
+  <section class="bg-white py-16 md:py-24" aria-labelledby="services-heading">
+    <div class="container-site">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="Core Services"
+          title="Balanced consultancy and practical technology solutions"
+          description="Engage us for a single priority—such as process analysis or CRM setup—or partner across your full operational roadmap."
+        />
+        <a
+          href="/contact#enquiry-form"
+          class="inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-semibold text-teal-dark hover:text-navy transition-colors"
+        >
+          <span>Request a service scope</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((service) => (
+          <ServiceCard service={service} />
+        ))}
+
+        <!-- Balanced sixth card directing visitors unsure where to start -->
+        <div class="flex h-full flex-col justify-between rounded-xl border border-dashed border-teal/50 bg-teal-tint/40 p-7">
+          <div>
+            <p class="eyebrow">
+              <AlertCircle size={14} className="text-teal-dark" aria-hidden="true" />
+              <span>Not sure where to start?</span>
+            </p>
+            <h3 class="mt-4 text-[1.25rem] font-semibold text-navy">
+              Begin with an Operational Review
+            </h3>
+            <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">
+              If you are deciding between improving existing workflows, implementing ERP/CRM, or automating manual tasks, a brief discovery call helps clarify the most practical first step.
+            </p>
+          </div>
+          <div class="pt-6">
+            <a href="/contact#enquiry-form" class="btn-primary w-full sm:w-auto">
+              <span>Book a Discovery Call</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Consultancy & Technology Capabilities -->
+  <section class="bg-navy py-16 md:py-24 text-white">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Our Positioning"
+        title="One partner uniting business consultancy and technology execution"
+        description="Pure advisory firms often leave execution to someone else, while coding-only agencies overlook business controls. BizProSolution bridges both disciplines deliberately."
+        theme="dark"
+      />
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-xl border border-white/12 bg-white/[0.04] p-7 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal/25 text-teal-light">
+              <Compass size={20} strokeWidth={1.85} aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-teal-light">
+                Advisory Side
+              </p>
+              <h3 class="text-[1.25rem] font-bold text-white">Business Consultancy</h3>
+            </div>
+          </div>
+          <ul class="mt-6 space-y-3 border-t border-white/10 pt-6 text-[0.9375rem] text-white/85">
+            {consultancyCapabilities.map((item) => (
+              <li class="flex items-start gap-3">
+                <Check size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal-light" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-white/12 bg-white/[0.04] p-7 sm:p-8">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal/25 text-teal-light">
+              <Layers size={20} strokeWidth={1.85} aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-teal-light">
+                Delivery Side
+              </p>
+              <h3 class="text-[1.25rem] font-bold text-white">Technology Implementation</h3>
+            </div>
+          </div>
+          <ul class="mt-6 space-y-3 border-t border-white/10 pt-6 text-[0.9375rem] text-white/85">
+            {techCapabilities.map((item) => (
+              <li class="flex items-start gap-3">
+                <Check size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal-light" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ERP & CRM Solutions Overview -->
+  <section class="bg-surface py-16 md:py-24">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Core Systems"
+        title="Focused ERP & CRM solutions overview"
+        description="Whether you need tighter operational and financial control or a more disciplined sales pipeline, we configure systems aligned to how your teams actually work."
+        align="center"
+      />
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-2">
+        <!-- ERP Panel -->
+        <div class="flex flex-col rounded-xl border border-border bg-white p-7 sm:p-8">
+          <div class="flex items-start justify-between gap-4 border-b border-border pb-5">
+            <div>
+              <p class="eyebrow">Operations &amp; Finance</p>
+              <h3 class="mt-2 text-[1.5rem] font-bold text-navy">ERP Solutions</h3>
+            </div>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
+              <Layers size={21} strokeWidth={1.8} aria-hidden="true" />
+            </span>
+          </div>
+          <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+            Bring sales, invoicing, inventory, and accounting closer together—improving accuracy, auditability, and management reporting across departments.
+          </p>
+          <ul class="mt-6 grid gap-2.5 sm:grid-cols-2 text-[0.875rem] text-ink">
+            {erpModules.map((mod) => (
+              <li class="flex items-start gap-2 rounded-lg bg-surface px-3 py-2.5">
+                <Check size={15} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                <span>{mod}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-7">
+            <a href="/erp" class="btn-primary">
+              <span>Explore ERP Solutions</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <!-- CRM Panel -->
+        <div class="flex flex-col rounded-xl border border-border bg-white p-7 sm:p-8">
+          <div class="flex items-start justify-between gap-4 border-b border-border pb-5">
+            <div>
+              <p class="eyebrow">Sales &amp; Relationships</p>
+              <h3 class="mt-2 text-[1.5rem] font-bold text-navy">CRM Solutions</h3>
+            </div>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal text-white">
+              <Users size={21} strokeWidth={1.8} aria-hidden="true" />
+            </span>
+          </div>
+          <p class="mt-5 text-[0.9375rem] leading-relaxed text-muted">
+            Give sales leaders and account teams one organized system for incoming leads, active deals, scheduled follow-ups, and customer history.
+          </p>
+          <ul class="mt-6 grid gap-2.5 sm:grid-cols-2 text-[0.875rem] text-ink">
+            {crmModules.map((mod) => (
+              <li class="flex items-start gap-2 rounded-lg bg-surface px-3 py-2.5">
+                <Check size={15} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                <span>{mod}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-7">
+            <a href="/crm" class="btn-teal">
+              <span>Explore CRM Solutions</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Industries Served -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="container-site">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="Industries Served"
+          title="Practical solutions for real operating teams"
+          description="Our work centers on organizations managing inventory, multi-step sales, branch operations, finance workflows, and growing teams."
+        />
+        <a
+          href="/industries"
+          class="inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-semibold text-teal-dark hover:text-navy transition-colors"
+        >
+          <span>View industry focus</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {INDUSTRIES.map((sector) => {
+          const IconComponent = industryIcons[sector.icon];
+          return (
+            <div class="rounded-xl border border-border bg-white p-6 transition-colors hover:border-navy/35">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-navy">
+                  <IconComponent size={19} strokeWidth={1.85} aria-hidden="true" />
+                </span>
+                <h3 class="text-[1.0625rem] font-semibold text-navy">{sector.name}</h3>
+              </div>
+              <p class="mt-3 text-[0.9rem] leading-relaxed text-muted">{sector.summary}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Implementation Methodology -->
+  <section class="bg-surface py-16 md:py-24">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="How We Work"
+        title="A disciplined, five-step implementation methodology"
+        description="Structured milestones keep scope, expectations, and team adoption clear from first conversation through post-launch support."
+      />
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+        {methodologySteps.map((item) => (
+          <div class="relative flex flex-col rounded-xl border border-border bg-white p-6">
+            <span class="inline-flex w-fit items-center justify-center rounded-md bg-teal-tint px-2.5 py-1 font-display text-[0.8125rem] font-bold text-teal-dark">
+              {item.step}
+            </span>
+            <h3 class="mt-4 text-[1.05rem] font-semibold leading-snug text-navy">
+              {item.title}
+            </h3>
+            <p class="mt-2.5 text-[0.875rem] leading-relaxed text-muted">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Why Choose BizProSolution -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="container-site">
+      <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <SectionHeading
+            eyebrow="Why BizProSolution"
+            title="Grounded advice, disciplined delivery, and honest expectations"
+            description="We measure success by whether your team actually adopts the system, gains clearer visibility, and spends less time fighting manual work."
+          />
+          <div class="mt-7">
+            <a href="/about" class="btn-outline">
+              <span>About Our Approach</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid gap-5 sm:grid-cols-2">
+          {whyChoose.map((item) => {
+            const IconComponent = item.icon;
+            return (
+              <div class="rounded-xl border border-border bg-surface/65 p-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-border text-teal-dark">
+                  <IconComponent size={20} strokeWidth={1.85} aria-hidden="true" />
+                </div>
+                <h3 class="mt-4 text-[1.0625rem] font-semibold text-navy">{item.title}</h3>
+                <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">{item.description}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Genuine Case Studies Section (Credibility-First State) -->
+  <section class="bg-surface py-16 md:py-24">
+    <div class="container-site">
+      <div class="rounded-xl border border-border bg-white p-8 sm:p-10 lg:p-12">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="eyebrow mb-3">
+              <span class="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+              <span>Case Studies</span>
+            </p>
+            <h2 class="text-[1.75rem] sm:text-[2rem] font-bold leading-tight text-navy">
+              Verified project stories published with client permission
+            </h2>
+            <p class="mt-3.5 text-[0.975rem] leading-relaxed text-muted">
+              We do not publish fabricated logos, anonymous metrics, or unverified testimonials. As client-approved project summaries become available, they will appear in our Case Studies library. In the meantime, explore our practical operational guides or request a tailored walkthrough during a consultation.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="/case-studies" class="btn-outline">
+              Case Studies Library
+            </a>
+            <a href="/insights" class="btn-primary">
+              <span>Read Insights</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Frequently Asked Questions -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="FAQ"
+        title="Frequently asked questions"
+        description="Straightforward answers on how BizProSolution approaches consultancy, ERP/CRM implementation, and ongoing support."
+        align="center"
+      />
+
+      <div class="mx-auto mt-12 max-w-3xl">
+        <FAQAccordion items={HOMEPAGE_FAQS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Consultation CTA -->
+  <CTA />
+</MainLayout>

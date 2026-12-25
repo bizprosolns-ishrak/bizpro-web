@@ -1,0 +1,139 @@
+---
+import { ArrowRight, CheckCircle2, BarChart3, Layers, Compass, Workflow } from 'lucide-react';
+---
+
+<section class="relative overflow-hidden border-b border-border bg-white">
+  <div class="architectural-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+
+  <div class="container-site relative py-16 md:py-22 lg:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Left: Messaging & Actions -->
+      <div class="lg:col-span-7">
+        <p class="eyebrow mb-5">
+          <span class="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+          <span>Business Consultancy &amp; Technology Solutions</span>
+        </p>
+
+        <h1 class="text-[2.125rem] sm:text-[2.75rem] lg:text-[3.25rem] font-bold leading-[1.12] tracking-[-0.03em] text-navy">
+          Turn Operational Complexity Into Clear, Scalable Business Systems.
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-[1.0625rem] md:text-[1.15rem] leading-[1.65] text-muted">
+          BizProSolution helps SMEs and growing organizations in Bangladesh and international markets improve business processes, implement practical ERP and CRM systems, and automate everyday workflows.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="/contact#enquiry-form" class="btn-primary">
+            <span>Request a Consultation</span>
+            <ArrowRight size={17} aria-hidden="true" />
+          </a>
+          <a href="/consultancy" class="btn-outline">
+            Explore Our Services
+          </a>
+        </div>
+
+        <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-border/80 pt-6 text-[0.875rem] font-medium text-ink">
+          <li class="inline-flex items-center gap-2">
+            <CheckCircle2 size={16} className="shrink-0 text-teal" aria-hidden="true" />
+            <span>Business-First Approach</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <CheckCircle2 size={16} className="shrink-0 text-teal" aria-hidden="true" />
+            <span>ERP &amp; CRM Implementation</span>
+          </li>
+          <li class="inline-flex items-center gap-2">
+            <CheckCircle2 size={16} className="shrink-0 text-teal" aria-hidden="true" />
+            <span>Bangladesh &amp; Global Markets</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: Clean Architectural System Diagram -->
+      <div class="lg:col-span-5">
+        <div
+          class="rounded-xl border border-border bg-white p-6 sm:p-7 shadow-sm shadow-navy/5"
+          aria-label="Conceptual overview showing how strategy connects to ERP, CRM, automation, and management reporting"
+        >
+          <div class="flex items-center justify-between border-b border-border pb-4">
+            <div>
+              <p class="text-[0.7rem] font-semibold uppercase tracking-[0.09em] text-teal-dark">
+                Operating Framework
+              </p>
+              <p class="mt-0.5 font-display text-[1rem] font-bold text-navy">
+                Unified Business Architecture
+              </p>
+            </div>
+            <span class="rounded-md bg-teal-tint px-2.5 py-1 text-[0.75rem] font-semibold text-teal-dark">
+              Consult → Build
+            </span>
+          </div>
+
+          <div class="mt-5 space-y-3">
+            <!-- Layer 1 -->
+            <div class="flex items-start gap-3.5 rounded-lg border border-border bg-surface/80 p-4">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-navy text-white">
+                <Compass size={18} strokeWidth={1.8} aria-hidden="true" />
+              </div>
+              <div>
+                <p class="text-[0.875rem] font-semibold text-navy">
+                  1. Business Strategy &amp; Processes
+                </p>
+                <p class="mt-0.5 text-[0.8125rem] leading-snug text-muted">
+                  Workflow analysis, role clarity, SOPs, and operational controls before software decisions.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex justify-center" aria-hidden="true">
+              <span class="h-3 w-px bg-teal/60" />
+            </div>
+
+            <!-- Layer 2 -->
+            <div class="rounded-lg border border-teal/35 bg-teal-tint/45 p-4">
+              <div class="flex items-center gap-2 text-[0.875rem] font-semibold text-navy">
+                <Layers size={17} className="text-teal-dark" aria-hidden="true" />
+                <span>2. Core Business Systems</span>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[0.75rem] font-semibold text-navy">
+                <div class="rounded-md border border-border bg-white px-2 py-2.5">
+                  ERP
+                  <span class="block mt-0.5 text-[0.6875rem] font-normal text-muted">Ops &amp; Finance</span>
+                </div>
+                <div class="rounded-md border border-border bg-white px-2 py-2.5">
+                  CRM
+                  <span class="block mt-0.5 text-[0.6875rem] font-normal text-muted">Sales Pipeline</span>
+                </div>
+                <div class="rounded-md border border-border bg-white px-2 py-2.5">
+                  Custom
+                  <span class="block mt-0.5 text-[0.6875rem] font-normal text-muted">Modules &amp; APIs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center" aria-hidden="true">
+              <span class="h-3 w-px bg-teal/60" />
+            </div>
+
+            <!-- Layer 3 -->
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="flex items-start gap-2.5 rounded-lg border border-border bg-white p-3.5">
+                <Workflow size={17} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                <div>
+                  <p class="text-[0.8125rem] font-semibold text-navy">Automation</p>
+                  <p class="text-[0.75rem] text-muted">Approvals &amp; alerts</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5 rounded-lg border border-border bg-white p-3.5">
+                <BarChart3 size={17} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                <div>
+                  <p class="text-[0.8125rem] font-semibold text-navy">Visibility</p>
+                  <p class="text-[0.75rem] text-muted">Timely reporting</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

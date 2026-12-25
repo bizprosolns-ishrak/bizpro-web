@@ -1,0 +1,50 @@
+---
+import type { BreadcrumbItem } from '@/lib/seo';
+import { ChevronRight } from 'lucide-react';
+
+interface Props {
+  items: BreadcrumbItem[];
+  theme?: 'light' | 'dark';
+}
+
+const { items, theme = 'light' } = Astro.props;
+const isDark = theme === 'dark';
+---
+
+<nav aria-label="Breadcrumb" class="mb-6">
+  <ol class="flex flex-wrap items-center gap-1.5 text-[0.8125rem]">
+    {items.map((item, idx) => {
+      const isLast = idx === items.length - 1;
+      return (
+        <li class="inline-flex items-center gap-1.5">
+          {isLast ? (
+            <span
+              aria-current="page"
+              class={`font-medium ${isDark ? 'text-white' : 'text-navy'}`}
+            >
+              {item.name}
+            </span>
+          ) : (
+            <>
+              <a
+                href={item.url}
+                class={`transition-colors ${
+                  isDark
+                    ? 'text-white/70 hover:text-white'
+                    : 'text-muted hover:text-navy'
+                }`}
+              >
+                {item.name}
+              </a>
+              <ChevronRight
+                size={14}
+                className={isDark ? 'text-white/40' : 'text-muted/60'}
+                aria-hidden="true"
+              />
+            </>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
