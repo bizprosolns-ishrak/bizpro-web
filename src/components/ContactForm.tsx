@@ -50,6 +50,17 @@ export default function ContactForm({ turnstileSiteKey = '' }: ContactFormProps)
   const widgetIdRef = useRef<string | null>(null);
 
   useEffect(() => {
+    try {
+      const requested = new URLSearchParams(window.location.search).get('service');
+      if (requested && (ALLOWED_SERVICES as readonly string[]).includes(requested)) {
+        setService(requested);
+      }
+    } catch {
+      // Ignore invalid query strings
+    }
+  }, []);
+
+  useEffect(() => {
     if (!turnstileSiteKey || !turnstileRef.current) return;
 
     const mountWidget = () => {

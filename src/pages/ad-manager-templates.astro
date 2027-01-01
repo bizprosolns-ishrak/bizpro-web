@@ -1,0 +1,593 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTA from '@/components/CTA.astro';
+import { getServiceBySlug } from '@/data/services';
+import { buildBreadcrumbSchema, buildFAQSchema, buildServiceSchema, type FAQItem } from '@/lib/seo';
+import {
+  ArrowRight,
+  Check,
+  Code2,
+  Gauge,
+  LayoutTemplate,
+  Megaphone,
+  MonitorSmartphone,
+  Play,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from 'lucide-react';
+
+const service = getServiceBySlug('ad-manager-templates');
+if (!service) throw new Error('Missing ad-manager-templates service definition');
+
+const engineeringFeatures = [
+  {
+    icon: Code2,
+    title: 'GAM-Ready Creative Code',
+    description:
+      'Delivered as clean HTML/CSS/JS templates compatible with Google Ad Manager custom creative uploads and click macros.',
+  },
+  {
+    icon: SlidersHorizontal,
+    title: 'Dynamic Headlines & Slides',
+    description:
+      'Update video IDs, slideshow items, headlines, and button labels quickly without rebuilding the layout from scratch.',
+  },
+  {
+    icon: MonitorSmartphone,
+    title: 'Mobile & Desktop Responsive',
+    description:
+      'Tuned for real publisher breakpoints—including 300×250, 300×600, 728×90 / 970×90, fluid boxes, and full-screen overlays.',
+  },
+  {
+    icon: Gauge,
+    title: 'Lightweight & Fast Loading',
+    description:
+      'Avoids bloated third-party ad-tech libraries, keeping page performance and reader experience front and center.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Brand-Matched Visual Polish',
+    description:
+      'Every template is customized to your brand palette, typography, call-to-action buttons, and subtle motion style.',
+  },
+  {
+    icon: LayoutTemplate,
+    title: 'Smart UX & Dismiss Controls',
+    description:
+      'Interstitial and overlay formats include clear close buttons and clean session/frequency-cap compatibility.',
+  },
+];
+
+const orderingSteps = [
+  {
+    step: '01',
+    title: 'Select Formats & Sizes',
+    description:
+      'Tell us which formats you need (parallax, interstitial, YouTube slideshow, autoplay, leaderboard) and your target ad slot sizes.',
+  },
+  {
+    step: '02',
+    title: 'Custom Build & Live Preview',
+    description:
+      'We design and code the responsive templates around your branding and share previews for desktop and mobile review.',
+  },
+  {
+    step: '03',
+    title: 'GAM Upload & Launch Support',
+    description:
+      'We deliver clean, documented creative code ready for Google Ad Manager—and assist with testing inside your live site.',
+  },
+];
+
+const templateFaqs: FAQItem[] = [
+  {
+    question: 'Can we change the YouTube videos and headlines ourselves later?',
+    answer:
+      'Yes. Our slideshow and video display templates are structured with simple, clearly commented configuration blocks so your ad-ops team can swap video links, thumbnails, headlines, and CTA text easily.',
+  },
+  {
+    question: 'Are these templates compatible with Google Ad Manager click tracking?',
+    answer:
+      'Yes. We include Google Ad Manager click-macro hooks and isolate styles cleanly so creatives run smoothly inside SafeFrame or standard custom creative containers where supported.',
+  },
+  {
+    question: 'Can we order a single template or a bundle of multiple formats?',
+    answer:
+      'Both options are available. You can start with one high-demand format—such as a Welcome Interstitial or YouTube Slideshow—or bundle several sizes for a complete direct-sales package.',
+  },
+  {
+    question: 'Can we see a live interactive demo before purchasing?',
+    answer:
+      'Yes. Send us a quick enquiry listing the formats you are interested in, and we will share live preview links and custom pricing tailored to your requirements.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Custom Ad Manager Templates', url: service.href },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildServiceSchema({
+    name: service.name,
+    description: service.summary,
+    url: service.href,
+    serviceType: service.serviceType,
+  }),
+  buildFAQSchema(templateFaqs),
+];
+
+const ctaHref = '/contact?service=Custom+Ad+Manager+Templates#enquiry-form';
+---
+
+<MainLayout
+  title={service.name}
+  description={service.summary}
+  canonicalPath={service.href}
+  schemas={schemas}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-border bg-white">
+    <div class="architectural-grid pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
+    <div class="container-site relative py-14 md:py-20">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="eyebrow mb-4">
+            <span class="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+            <span>Custom Rich-Media Ad Formats</span>
+          </p>
+          <h1 class="text-[2rem] sm:text-[2.625rem] lg:text-[2.95rem] font-bold leading-[1.13] tracking-[-0.028em] text-navy">
+            {service.heroTitle}
+          </h1>
+          <p class="mt-5 max-w-2xl text-[1.0625rem] leading-[1.68] text-muted">
+            {service.heroDescription}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3.5">
+            <a href={ctaHref} class="btn-primary">
+              <span>Request Templates &amp; Pricing</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#formats" class="btn-outline">
+              Browse Template Showcase
+            </a>
+          </div>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-border/80 pt-5 text-[0.875rem] font-medium text-ink">
+            <li class="inline-flex items-center gap-2">
+              <Check size={16} strokeWidth={2.2} className="text-teal" aria-hidden="true" />
+              <span>Parallax &amp; Interstitials</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <Check size={16} strokeWidth={2.2} className="text-teal" aria-hidden="true" />
+              <span>YouTube Slideshow &amp; Autoplay</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <Check size={16} strokeWidth={2.2} className="text-teal" aria-hidden="true" />
+              <span>GAM-Ready Responsive Code</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick Format Summary Panel -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-border bg-white p-6 shadow-sm shadow-navy/5">
+            <p class="text-[0.7rem] font-semibold uppercase tracking-[0.09em] text-teal-dark">
+              Ready-to-Customize Formats
+            </p>
+            <p class="mt-1 font-display text-[1.1rem] font-bold text-navy">
+              Popular Ad Inventory Sizes
+            </p>
+            <div class="mt-4 grid grid-cols-2 gap-2.5 text-[0.8125rem]">
+              <div class="rounded-lg border border-border bg-surface/80 p-3">
+                <p class="font-bold text-navy">300×250</p>
+                <p class="text-muted">Slideshow &amp; Autoplay</p>
+              </div>
+              <div class="rounded-lg border border-border bg-surface/80 p-3">
+                <p class="font-bold text-navy">300×600</p>
+                <p class="text-muted">Vertical Dual-Video</p>
+              </div>
+              <div class="rounded-lg border border-border bg-surface/80 p-3">
+                <p class="font-bold text-navy">728×90 / 970×90</p>
+                <p class="text-muted">Leaderboard Ticker</p>
+              </div>
+              <div class="rounded-lg border border-border bg-surface/80 p-3">
+                <p class="font-bold text-navy">Full-Screen</p>
+                <p class="text-muted">Welcome Interstitial</p>
+              </div>
+              <div class="col-span-2 rounded-lg border border-teal/35 bg-teal-tint/45 p-3 flex items-center justify-between">
+                <div>
+                  <p class="font-bold text-navy">In-Article Parallax Reveal</p>
+                  <p class="text-muted text-[0.78rem]">Fluid mobile &amp; desktop scroll window</p>
+                </div>
+                <span class="rounded bg-white px-2 py-0.5 text-[0.7rem] font-semibold text-teal-dark border border-border">
+                  Custom
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Template Showcase Gallery -->
+  <section id="formats" class="bg-surface py-16 md:py-24 scroll-mt-20">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Format Showcase"
+        title="Custom rich-media ad templates we build"
+        description="Illustrative layout previews modeled on real publisher ad placements. Every template is styled with your brand identity, responsive sizes, and editable campaign settings."
+        align="center"
+      />
+
+      <div class="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <!-- 1. YouTube Slideshow Medium Box -->
+        <article class="flex h-full flex-col rounded-xl border border-border bg-white overflow-hidden">
+          <div class="flex h-[240px] items-center justify-center bg-surface/90 p-5 border-b border-border">
+            <div class="w-full max-w-[235px] overflow-hidden rounded-lg border border-navy/15 bg-navy-dark shadow-md">
+              <div class="bg-[#C91C22] px-3 py-2 text-white">
+                <p class="text-[0.65rem] font-bold leading-tight flex items-center gap-1.5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
+                  <span>Dynamic headline updates for each video slide…</span>
+                </p>
+              </div>
+              <div class="relative flex h-[96px] items-center justify-center bg-gradient-to-br from-navy via-[#1E3B63] to-[#0E213A]">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#DC2626] text-white shadow">
+                  <Play size={16} fill="currentColor" aria-hidden="true" />
+                </div>
+                <div class="absolute bottom-2 right-2.5 flex items-center gap-1" aria-hidden="true">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#EF4444]" />
+                  <span class="h-1.5 w-1.5 rounded-full bg-white/40" />
+                  <span class="h-1.5 w-1.5 rounded-full bg-white/40" />
+                  <span class="h-1.5 w-1.5 rounded-full bg-white/40" />
+                </div>
+              </div>
+              <div class="p-2.5 bg-[#101826]">
+                <div class="rounded-full bg-[#B91C1C] py-1.5 text-center text-[0.6875rem] font-bold text-white">
+                  ▶ Watch on YouTube
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded bg-teal-tint px-2 py-0.5 text-[0.7rem] font-semibold text-teal-dark">300×250 · Responsive</span>
+              <span class="text-[0.7rem] font-medium text-muted">Multi-Slide</span>
+            </div>
+            <h3 class="mt-3 text-[1.125rem] font-bold text-navy">
+              YouTube Video Slideshow Box
+            </h3>
+            <p class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+              Rotates multiple YouTube videos inside one compact box with synchronized dynamic headlines, slide dots, and a high-contrast Watch CTA.
+            </p>
+            <div class="mt-auto pt-5">
+              <a href={ctaHref} class="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-dark hover:text-navy transition-colors">
+                <span>Enquire about this format</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Vertical Dual-Video Half-Page -->
+        <article class="flex h-full flex-col rounded-xl border border-border bg-white overflow-hidden">
+          <div class="flex h-[240px] items-center justify-center bg-surface/90 p-4 border-b border-border">
+            <div class="w-[126px] overflow-hidden rounded-lg border border-navy/15 bg-[#101826] shadow-md">
+              <div class="bg-[#C91C22] px-2 py-1.5 text-[0.55rem] font-bold leading-tight text-white">
+                ● Dynamic headline per slide…
+              </div>
+              <div class="h-[52px] bg-gradient-to-br from-[#234E52] to-[#142D4E] flex items-center justify-center text-[0.55rem] text-white/75">
+                Featured Clip
+              </div>
+              <div class="relative h-[54px] bg-gradient-to-br from-navy-light to-navy-dark flex items-center justify-center border-t border-white/10">
+                <div class="flex h-7 w-7 items-center justify-center rounded-full bg-[#DC2626] text-white">
+                  <Play size={11} fill="currentColor" aria-hidden="true" />
+                </div>
+              </div>
+              <div class="px-2 py-1.5 text-[0.5rem] leading-tight text-white/85">
+                Auto-synced video title caption &amp; channel label
+              </div>
+              <div class="px-2 pb-2">
+                <div class="rounded-full bg-[#B91C1C] py-1 text-center text-[0.5rem] font-bold text-white">
+                  ▶ Watch on YouTube
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded bg-teal-tint px-2 py-0.5 text-[0.7rem] font-semibold text-teal-dark">300×600 · Half-Page</span>
+              <span class="text-[0.7rem] font-medium text-muted">Dual Stack</span>
+            </div>
+            <h3 class="mt-3 text-[1.125rem] font-bold text-navy">
+              Vertical Dual-Video Showcase
+            </h3>
+            <p class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+              Ideal for sidebar placements. Stacks featured video previews, dynamic breaking-style headlines, captions, and a direct YouTube CTA.
+            </p>
+            <div class="mt-auto pt-5">
+              <a href={ctaHref} class="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-dark hover:text-navy transition-colors">
+                <span>Enquire about this format</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Leaderboard Video Ticker Slideshow -->
+        <article class="flex h-full flex-col rounded-xl border border-border bg-white overflow-hidden">
+          <div class="flex h-[240px] items-center justify-center bg-surface/90 p-5 border-b border-border">
+            <div class="w-full space-y-3">
+              <p class="text-center text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-muted">
+                Horizontal Ticker Preview
+              </p>
+              <div class="flex items-stretch overflow-hidden rounded-md border border-navy/15 bg-[#101826] shadow-md">
+                <div class="flex w-[42%] items-center bg-[#C91C22] px-2.5 py-3 text-[0.6rem] font-bold leading-tight text-white">
+                  ● Rotating headline panel…
+                </div>
+                <div class="flex flex-1 items-center gap-2 px-2.5 py-2">
+                  <div class="flex h-9 w-12 shrink-0 items-center justify-center rounded bg-navy-light text-white">
+                    <Play size={12} fill="currentColor" aria-hidden="true" />
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="h-1.5 w-full rounded bg-white/30" />
+                    <div class="h-1.5 w-3/4 rounded bg-white/20" />
+                  </div>
+                  <div class="shrink-0 rounded-full bg-[#B91C1C] px-2 py-1 text-[0.55rem] font-bold text-white">
+                    Watch
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-center gap-1" aria-hidden="true">
+                <span class="h-1 w-5 rounded-full bg-teal" />
+                <span class="h-1 w-2 rounded-full bg-border" />
+                <span class="h-1 w-2 rounded-full bg-border" />
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded bg-teal-tint px-2 py-0.5 text-[0.7rem] font-semibold text-teal-dark">728×90 · 970×90</span>
+              <span class="text-[0.7rem] font-medium text-muted">Ticker</span>
+            </div>
+            <h3 class="mt-3 text-[1.125rem] font-bold text-navy">
+              Leaderboard Video Ticker
+            </h3>
+            <p class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+              Turns wide header and footer banners into rotating headline + thumbnail strips with angled accents, pager dots, and instant Watch Now buttons.
+            </p>
+            <div class="mt-auto pt-5">
+              <a href={ctaHref} class="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-dark hover:text-navy transition-colors">
+                <span>Enquire about this format</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. In-Article Autoplay Video Display -->
+        <article class="flex h-full flex-col rounded-xl border border-border bg-white overflow-hidden">
+          <div class="flex h-[240px] items-center justify-center bg-surface/90 p-5 border-b border-border">
+            <div class="w-full max-w-[235px] overflow-hidden rounded-lg border border-navy/15 bg-[#101826] shadow-md">
+              <div class="bg-[#C91C22] px-3 py-2 text-[0.65rem] font-bold leading-tight text-white">
+                ● Autoplay headline banner synced live…
+              </div>
+              <div class="relative flex h-[96px] items-center justify-center bg-gradient-to-br from-[#0F3D3E] via-navy to-navy-dark">
+                <span class="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-wide text-white">
+                  Autoplay · Muted
+                </span>
+                <div class="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white">
+                  <Play size={14} fill="currentColor" aria-hidden="true" />
+                </div>
+              </div>
+              <div class="p-2.5">
+                <div class="rounded-full bg-[#B91C1C] py-1.5 text-center text-[0.6875rem] font-bold text-white">
+                  ▶ Watch on YouTube
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded bg-teal-tint px-2 py-0.5 text-[0.7rem] font-semibold text-teal-dark">300×250 · Fluid</span>
+              <span class="text-[0.7rem] font-medium text-muted">Autoplay</span>
+            </div>
+            <h3 class="mt-3 text-[1.125rem] font-bold text-navy">
+              Autoplay Video Display Unit
+            </h3>
+            <p class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+              Smooth muted-autoplay video creative framed with a dynamic headline strip and direct watch button—built to capture attention inside articles.
+            </p>
+            <div class="mt-auto pt-5">
+              <a href={ctaHref} class="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-dark hover:text-navy transition-colors">
+                <span>Enquire about this format</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Welcome / Interstitial Overlay (Mobile + Desktop) -->
+        <article class="flex h-full flex-col rounded-xl border border-border bg-white overflow-hidden">
+          <div class="flex h-[240px] items-center justify-center gap-4 bg-surface/90 p-5 border-b border-border">
+            <!-- Mobile Portrait Mockup -->
+            <div class="relative flex h-[168px] w-[96px] flex-col items-center justify-center overflow-hidden rounded-lg border-2 border-navy/25 bg-gradient-to-b from-navy via-[#1E4B63] to-teal-dark p-3 text-center text-white shadow-md">
+              <span class="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#DC2626] text-white">
+                <X size={11} strokeWidth={2.5} aria-hidden="true" />
+              </span>
+              <p class="text-[0.55rem] uppercase tracking-wider text-teal-light">Mobile</p>
+              <p class="mt-1 font-display text-[0.72rem] font-bold leading-tight">Welcome Creative</p>
+              <span class="mt-3 rounded bg-white/15 px-2 py-0.5 text-[0.5rem] font-medium">Dismissable</span>
+            </div>
+            <!-- Desktop Landscape Mockup -->
+            <div class="relative flex h-[112px] w-[156px] flex-col items-center justify-center overflow-hidden rounded-lg border-2 border-navy/25 bg-gradient-to-br from-navy-dark via-navy to-[#087E83] p-3 text-center text-white shadow-md">
+              <span class="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#DC2626] text-white">
+                <X size={11} strokeWidth={2.5} aria-hidden="true" />
+              </span>
+              <p class="text-[0.55rem] uppercase tracking-wider text-teal-light">Desktop</p>
+              <p class="mt-1 font-display text-[0.78rem] font-bold leading-tight">Interstitial Overlay</p>
+              <span class="mt-2.5 rounded bg-white/15 px-2 py-0.5 text-[0.5rem] font-medium">Frequency Capped</span>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded bg-teal-tint px-2 py-0.5 text-[0.7rem] font-semibold text-teal-dark">Mobile &amp; Desktop</span>
+              <span class="text-[0.7rem] font-medium text-muted">High Impact</span>
+            </div>
+            <h3 class="mt-3 text-[1.125rem] font-bold text-navy">
+              Welcome / Interstitial Templates
+            </h3>
+            <p class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+              Full-attention welcome popups for brand launches and direct sponsorships—complete with crisp close buttons, responsive scaling, and session rules.
+            </p>
+            <div class="mt-auto pt-5">
+              <a href={ctaHref} class="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-dark hover:text-navy transition-colors">
+                <span>Enquire about this format</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Parallax Scroll-Reveal Template -->
+        <article class="flex h-full flex-col rounded-xl border border-border bg-white overflow-hidden">
+          <div class="flex h-[240px] items-center justify-center bg-surface/90 p-4 border-b border-border">
+            <div class="w-[152px] overflow-hidden rounded-xl border border-navy/20 bg-white shadow-md">
+              <div class="space-y-1.5 p-3">
+                <div class="h-1.5 w-full rounded bg-border" />
+                <div class="h-1.5 w-4/5 rounded bg-border" />
+              </div>
+              <div class="relative flex h-[96px] flex-col items-center justify-center bg-gradient-to-br from-navy via-[#0D5B6E] to-teal text-center text-white">
+                <span class="rounded bg-white/15 px-2 py-0.5 text-[0.55rem] font-semibold uppercase tracking-wider">
+                  Scroll-Reveal
+                </span>
+                <p class="mt-1.5 font-display text-[0.8rem] font-bold">Parallax Viewport</p>
+                <p class="text-[0.55rem] text-white/80">Fixed background layer</p>
+              </div>
+              <div class="space-y-1.5 p-3">
+                <div class="h-1.5 w-full rounded bg-border" />
+                <div class="h-1.5 w-3/5 rounded bg-border" />
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded bg-teal-tint px-2 py-0.5 text-[0.7rem] font-semibold text-teal-dark">In-Article · Fluid</span>
+              <span class="text-[0.7rem] font-medium text-muted">Parallax</span>
+            </div>
+            <h3 class="mt-3 text-[1.125rem] font-bold text-navy">
+              Parallax Scroll-Reveal Ad
+            </h3>
+            <p class="mt-2 text-[0.875rem] leading-relaxed text-muted">
+              Smoothly reveals a tall background creative inside an inline article window as readers scroll—boosting visual engagement without blocking reading.
+            </p>
+            <div class="mt-auto pt-5">
+              <a href={ctaHref} class="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-teal-dark hover:text-navy transition-colors">
+                <span>Enquire about this format</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-8 text-center text-[0.85rem] text-muted">
+        Illustrative format previews shown above. Request a consultation to view live interactive demos and discuss custom dimensions for your website.
+      </p>
+    </div>
+  </section>
+
+  <!-- Engineering Features -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Built for Publishers"
+        title="Engineered for ad-ops speed and reader experience"
+        description="Every template balances visual impact for advertisers with clean code that stays maintainable inside Google Ad Manager."
+      />
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {engineeringFeatures.map((item) => {
+          const IconComponent = item.icon;
+          return (
+            <div class="rounded-xl border border-border bg-surface/55 p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-teal-dark">
+                <IconComponent size={20} strokeWidth={1.85} aria-hidden="true" />
+              </div>
+              <h3 class="mt-4 text-[1.0625rem] font-semibold text-navy">{item.title}</h3>
+              <p class="mt-2 text-[0.9rem] leading-relaxed text-muted">{item.description}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ordering Process + Bundle Link -->
+  <section class="bg-surface py-16 md:py-22 border-y border-border">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Simple Process"
+        title="How to order custom ad templates"
+      />
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {orderingSteps.map((step) => (
+          <div class="rounded-xl border border-border bg-white p-7">
+            <span class="inline-flex rounded-md bg-teal-tint px-2.5 py-1 font-display text-[0.8125rem] font-bold text-teal-dark">
+              {step.step}
+            </span>
+            <h3 class="mt-4 text-[1.125rem] font-semibold text-navy">{step.title}</h3>
+            <p class="mt-2 text-[0.9125rem] leading-relaxed text-muted">{step.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-xl border border-border bg-white p-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-start gap-4 max-w-2xl">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
+            <Megaphone size={20} strokeWidth={1.85} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-[1.125rem] font-bold text-navy">Need Google Ad Manager set up first?</h3>
+            <p class="mt-1 text-[0.9rem] text-muted">
+              We handle full GAM registration, ad unit inventory creation, GPT tag integration, and AdSense / Ad Exchange backup alongside your custom templates.
+            </p>
+          </div>
+        </div>
+        <a href="/google-ad-manager" class="btn-outline shrink-0">
+          <span>See GAM Setup</span>
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-white py-16 md:py-22">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="FAQ"
+        title="Questions about custom ad templates"
+        align="center"
+      />
+      <div class="mx-auto mt-10 max-w-3xl">
+        <FAQAccordion items={templateFaqs} />
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Upgrade your ad inventory with custom rich-media formats"
+    description="Tell us which templates caught your eye and your website sizes. We will reply with demo previews, turnaround expectations, and tailored pricing."
+    primaryLabel="Request Template Quote"
+    primaryHref={ctaHref}
+    secondaryLabel="GAM Setup Service"
+    secondaryHref="/google-ad-manager"
+  />
+</MainLayout>

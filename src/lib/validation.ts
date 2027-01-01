@@ -4,6 +4,8 @@ export const ALLOWED_SERVICES = [
   'CRM Solutions',
   'Business Automation',
   'Custom Software Solutions',
+  'Google Ad Manager Setup',
+  'Custom Ad Manager Templates',
   'General Business Enquiry',
 ] as const;
 

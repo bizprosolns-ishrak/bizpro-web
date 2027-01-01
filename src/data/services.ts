@@ -12,7 +12,7 @@ export interface ServicePillar {
   summary: string;
   heroTitle: string;
   heroDescription: string;
-  icon: 'compass' | 'layers' | 'users' | 'workflow' | 'code';
+  icon: 'compass' | 'layers' | 'users' | 'workflow' | 'code' | 'megaphone' | 'layout';
   highlights: string[];
   challenges: string[];
   capabilities: ServiceCapability[];
@@ -351,6 +351,142 @@ export const SERVICES: ServicePillar[] = [
       'Organizations building internal portals or phased proprietary systems',
     ],
     serviceType: 'Custom Business Software Development',
+  },
+  {
+    slug: 'google-ad-manager',
+    href: '/google-ad-manager',
+    name: 'Google Ad Manager Setup',
+    shortName: 'Ad Manager Setup',
+    tagline: 'End-to-end GAM setup engineered for reliable monetization.',
+    summary:
+      'Complete Google Ad Manager registration, ad unit inventory structuring, GPT code building, live-site setup, and AdSense & Ad Exchange backup configuration.',
+    heroTitle: 'Complete Google Ad Manager Setup From Registration to Live Revenue',
+    heroDescription:
+      'We handle every step of launching Google Ad Manager cleanly—from initial account registration and structured ad unit inventories to GPT tag implementation and AdSense / Ad Exchange backfill.',
+    icon: 'megaphone',
+    highlights: [
+      'Complete GAM registration & inventory setup',
+      'GPT ad code building & live-site integration',
+      'AdSense & Ad Exchange (AdX) backup setup',
+    ],
+    challenges: [
+      'Ad slots load slowly, cause layout shift, or fail to render across mobile and desktop breakpoints.',
+      'Unstructured ad units make revenue reporting by section, placement, or device unreliable.',
+      'Unfilled direct impressions go to waste because AdSense or Ad Exchange backfill is not properly wired.',
+      'Missing ads.txt lines or misconfigured tags trigger policy warnings and lost demand.',
+    ],
+    capabilities: [
+      {
+        title: 'GAM Account Registration & Setup',
+        description:
+          'Guide network setup, domain verification, user permissions, time-zone/currency settings, and foundational Ad Manager configuration cleanly.',
+      },
+      {
+        title: 'Ad Unit Inventory Architecture',
+        description:
+          'Design a structured hierarchy of responsive ad units across homepage, category, article, sticky, and interstitial placements for clean reporting.',
+      },
+      {
+        title: 'GPT Tag & Code Building',
+        description:
+          'Write clean, asynchronous Google Publisher Tag (GPT) header and body code with size mapping, lazy-loading options, and layout-shift protection.',
+      },
+      {
+        title: 'Live-Site Integration & QA',
+        description:
+          'Deploy tags onto your live CMS or custom website, verify impressions and targeting in Google Publisher Console, and resolve rendering conflicts.',
+      },
+      {
+        title: 'AdSense & Ad Exchange Backup',
+        description:
+          'Configure dynamic allocation and backfill rules so unfilled direct or house inventory automatically serves eligible AdSense or AdX demand.',
+      },
+      {
+        title: 'ads.txt & Policy Readiness',
+        description:
+          'Audit ads.txt entries, basic ad density hygiene, and viewability placement practices to support smooth advertiser demand and compliance.',
+      },
+    ],
+    deliverables: [
+      'Structured Google Ad Manager network and inventory map',
+      'Clean, responsive GPT header and slot code snippets',
+      'Verified live-site implementation with AdSense / AdX backfill',
+      'Publisher handover notes covering inventory and basic reporting',
+    ],
+    idealFor: [
+      'News portals, online magazines, and high-traffic content publishers',
+      'Businesses migrating from basic AdSense tags to structured GAM management',
+      'Teams preparing sites for direct advertiser campaigns alongside programmatic backup',
+    ],
+    serviceType: 'Google Ad Manager Implementation & Setup',
+  },
+  {
+    slug: 'ad-manager-templates',
+    href: '/ad-manager-templates',
+    name: 'Custom Ad Manager Templates',
+    shortName: 'Ad Templates',
+    tagline: 'High-impact rich-media formats built cleanly for Google Ad Manager.',
+    summary:
+      'Bespoke parallax ads, mobile & desktop welcome interstitials, autoplay video displays, and YouTube video slideshow templates with dynamic headlines.',
+    heroTitle: 'Custom Ad Manager Templates Designed to Capture Attention & Perform',
+    heroDescription:
+      'Move beyond plain static banners. We build lightweight, GAM-ready rich-media templates—including parallax scroll-reveal units, welcome interstitials, and dynamic YouTube video slideshows.',
+    icon: 'layout',
+    highlights: [
+      'Parallax & Welcome / Interstitial overlays',
+      'YouTube slideshow with dynamic headlines',
+      'Autoplay video & responsive multi-size units',
+    ],
+    challenges: [
+      'Generic static banners blend into content and fail to win premium direct advertiser budgets.',
+      'Heavy third-party creative scripts slow down page load and hurt mobile user experience.',
+      'Manually rebuilding HTML creatives every time a video or headline changes wastes ad-ops time.',
+      'Overlays without proper dismiss buttons or frequency capping frustrate repeat readers.',
+    ],
+    capabilities: [
+      {
+        title: 'Parallax Scroll-Reveal Templates',
+        description:
+          'In-article viewport-reveal creatives that unveil branded visuals smoothly as readers scroll, adding depth without blocking content.',
+      },
+      {
+        title: 'Welcome / Interstitial Templates',
+        description:
+          'High-visibility mobile portrait and desktop landscape welcome overlays with crisp dismiss controls and configurable display rules.',
+      },
+      {
+        title: 'YouTube Video Slideshow Units',
+        description:
+          'Multi-slide rich-media boxes pairing YouTube thumbnails, play triggers, slide indicators, and dynamic headlines for every video slide.',
+      },
+      {
+        title: 'Autoplay Video Display Formats',
+        description:
+          'Responsive box and in-article video display creatives built with click-to-watch CTAs and smooth playback controls.',
+      },
+      {
+        title: 'Leaderboard & Vertical Ticker Units',
+        description:
+          'Wide horizontal banners (728×90 / 970×90) and vertical half-page stacks (300×600) with angled headline panels and Watch Now buttons.',
+      },
+      {
+        title: 'GAM-Ready Macros & Easy Editing',
+        description:
+          'Structured with click macros, clean CSS/JS isolation, and simple editable variables so your ad-ops team can swap campaigns fast.',
+      },
+    ],
+    deliverables: [
+      'Custom responsive HTML/CSS/JS creative templates ready for GAM',
+      'Clean editable configuration for headlines, video links, and CTA labels',
+      'Desktop & mobile QA testing across common breakpoints',
+      'Implementation guidance for uploading and tracking clicks inside GAM',
+    ],
+    idealFor: [
+      'Digital news outlets selling premium direct sponsorships and video promotions',
+      'Publishers growing YouTube channel traffic directly from article ad slots',
+      'Ad-ops teams wanting reusable, branded rich-media formats without heavy vendor fees',
+    ],
+    serviceType: 'Custom Rich-Media Ad Manager Templates',
   },
 ];
 

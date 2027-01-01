@@ -59,6 +59,16 @@ export const SERVICE_NAV_ITEMS: NavItem[] = [
     href: '/custom-software',
     description: 'Tailored business apps, custom ERP/CRM modules, and API integration.',
   },
+  {
+    label: 'Google Ad Manager Setup',
+    href: '/google-ad-manager',
+    description: 'Full GAM registration, ad inventory, GPT tags, AdSense & AdX backup.',
+  },
+  {
+    label: 'Custom Ad Manager Templates',
+    href: '/ad-manager-templates',
+    description: 'Parallax, welcome interstitial, and YouTube slideshow ad formats.',
+  },
 ];
 
 export const MAIN_NAV: NavItem[] = [
@@ -95,5 +105,7 @@ export const INQUIRY_SERVICES = [
   'CRM Solutions',
   'Business Automation',
   'Custom Software Solutions',
+  'Google Ad Manager Setup',
+  'Custom Ad Manager Templates',
   'General Business Enquiry',
 ] as const;

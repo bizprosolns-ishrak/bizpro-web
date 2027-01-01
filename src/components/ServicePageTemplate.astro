@@ -13,6 +13,8 @@ import {
   Compass,
   FileCheck2,
   Layers,
+  LayoutTemplate,
+  Megaphone,
   Target,
   Users,
   Workflow,
@@ -30,6 +32,8 @@ const iconMap = {
   users: Users,
   workflow: Workflow,
   code: Code2,
+  megaphone: Megaphone,
+  layout: LayoutTemplate,
 };
 
 const HeroIcon = iconMap[service.icon];
@@ -197,7 +201,7 @@ const schemas = [
   <section class="bg-white py-16 md:py-20">
     <div class="container-site">
       <h2 class="text-[1.5rem] font-bold text-navy">Explore related services</h2>
-      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {relatedServices.map((rel) => (
           <a
             href={rel.href}

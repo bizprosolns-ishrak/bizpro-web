@@ -57,9 +57,9 @@ const isServicesActive = SERVICE_NAV_ITEMS.some((item) => isActive(item.href));
                 id="desktop-services-menu"
                 data-dropdown-menu
                 hidden
-                class="absolute left-0 top-full z-50 mt-2 w-[360px] rounded-xl border border-border bg-white p-2 shadow-lg shadow-navy/8"
+                class="absolute -left-24 top-full z-50 mt-2 w-[620px] rounded-xl border border-border bg-white p-3 shadow-lg shadow-navy/8"
               >
-                <div class="space-y-0.5">
+                <div class="grid grid-cols-2 gap-1">
                   {item.children.map((child) => (
                     <a
                       href={child.href}
@@ -80,9 +80,10 @@ const isServicesActive = SERVICE_NAV_ITEMS.some((item) => isActive(item.href));
                     </a>
                   ))}
                 </div>
-                <div class="mt-2 border-t border-border pt-2 px-3.5 pb-1.5">
+                <div class="mt-2.5 border-t border-border pt-2.5 px-3.5 pb-1 flex items-center justify-between">
+                  <span class="text-[0.75rem] text-muted">Business Consultancy, Systems &amp; Ad Monetization</span>
                   <a
-                    href="/contact"
+                    href="/contact#enquiry-form"
                     class="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-teal-dark hover:text-navy transition-colors"
                   >
                     <span>Discuss your requirements</span>

@@ -1,0 +1,345 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import FAQAccordion from '@/components/FAQAccordion.astro';
+import CTA from '@/components/CTA.astro';
+import { getServiceBySlug } from '@/data/services';
+import { buildBreadcrumbSchema, buildFAQSchema, buildServiceSchema, type FAQItem } from '@/lib/seo';
+import {
+  ArrowRight,
+  Check,
+  Code2,
+  FileCheck2,
+  Globe,
+  Layers,
+  LayoutTemplate,
+  Megaphone,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
+
+const service = getServiceBySlug('google-ad-manager');
+if (!service) throw new Error('Missing google-ad-manager service definition');
+
+const setupSteps = [
+  {
+    step: '01',
+    title: 'Account & Registration',
+    description:
+      'Complete GAM network creation, domain connection, user roles, currency/timezone settings, and baseline policies.',
+  },
+  {
+    step: '02',
+    title: 'Inventory & Ad Units',
+    description:
+      'Design a clear hierarchy of responsive ad units across homepage, category, article, sticky, and interstitial slots.',
+  },
+  {
+    step: '03',
+    title: 'GPT Code Building',
+    description:
+      'Write clean, asynchronous Google Publisher Tag (GPT) header and body snippets with size mapping and layout safety.',
+  },
+  {
+    step: '04',
+    title: 'Live-Site Integration',
+    description:
+      'Place tags on your live site, verify delivery in Publisher Console, and resolve mobile or layout conflicts.',
+  },
+  {
+    step: '05',
+    title: 'AdSense & AdX Backup',
+    description:
+      'Wire AdSense and Ad Exchange backfill rules so unfilled direct impressions continue earning revenue automatically.',
+  },
+];
+
+const gamFaqs: FAQItem[] = [
+  {
+    question: 'Do you handle setup even if we do not have a Google Ad Manager account yet?',
+    answer:
+      'Yes. We guide the complete registration and network configuration process, then build your ad unit inventory, GPT codes, and live-site integration from scratch.',
+  },
+  {
+    question: 'Can you configure AdSense or Ad Exchange (AdX) as backup demand?',
+    answer:
+      'Yes. We configure dynamic allocation and backup line items for approved AdSense or eligible Ad Exchange accounts so unfilled direct inventory does not go unmonetized. Note that Google account approval itself remains subject to Google’s policies.',
+  },
+  {
+    question: 'Will the new ad codes slow down our website or break mobile layouts?',
+    answer:
+      'We build asynchronous GPT tags with explicit responsive size mapping and container sizing recommendations to help minimize layout shift and keep mobile reading clean.',
+  },
+  {
+    question: 'Can we order custom rich-media ad templates at the same time?',
+    answer:
+      'Yes. Many publishers bundle Google Ad Manager Setup with our Custom Ad Manager Templates (parallax, welcome interstitial, and YouTube slideshow formats) so everything launches together seamlessly.',
+  },
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Google Ad Manager Setup', url: service.href },
+];
+
+const schemas = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildServiceSchema({
+    name: service.name,
+    description: service.summary,
+    url: service.href,
+    serviceType: service.serviceType,
+  }),
+  buildFAQSchema(gamFaqs),
+];
+
+const ctaHref = '/contact?service=Google+Ad+Manager+Setup#enquiry-form';
+---
+
+<MainLayout
+  title={service.name}
+  description={service.summary}
+  canonicalPath={service.href}
+  schemas={schemas}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-border bg-white">
+    <div class="architectural-grid pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
+    <div class="container-site relative py-14 md:py-20">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="eyebrow mb-4">
+            <span class="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+            <span>Publisher Monetization Service</span>
+          </p>
+          <h1 class="text-[2rem] sm:text-[2.625rem] lg:text-[2.95rem] font-bold leading-[1.13] tracking-[-0.028em] text-navy">
+            {service.heroTitle}
+          </h1>
+          <p class="mt-5 max-w-2xl text-[1.0625rem] leading-[1.68] text-muted">
+            {service.heroDescription}
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3.5">
+            <a href={ctaHref} class="btn-primary">
+              <span>Request Setup Quote</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#process" class="btn-outline">
+              See Setup Process
+            </a>
+          </div>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-border/80 pt-5 text-[0.875rem] font-medium text-ink">
+            <li class="inline-flex items-center gap-2">
+              <Check size={16} strokeWidth={2.2} className="text-teal" aria-hidden="true" />
+              <span>Registration to Live Launch</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <Check size={16} strokeWidth={2.2} className="text-teal" aria-hidden="true" />
+              <span>AdSense &amp; AdX Backup</span>
+            </li>
+            <li class="inline-flex items-center gap-2">
+              <Check size={16} strokeWidth={2.2} className="text-teal" aria-hidden="true" />
+              <span>Responsive GPT Code</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Clean GAM Flow Diagram Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-border bg-white p-6 sm:p-7 shadow-sm shadow-navy/5">
+            <div class="flex items-center justify-between border-b border-border pb-4">
+              <div>
+                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.09em] text-teal-dark">
+                  Monetization Architecture
+                </p>
+                <p class="mt-0.5 font-display text-[1rem] font-bold text-navy">
+                  Google Ad Manager Stack
+                </p>
+              </div>
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-navy text-white">
+                <Megaphone size={19} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-3 text-[0.85rem]">
+              <div class="flex items-start gap-3 rounded-lg border border-border bg-surface/75 p-3.5">
+                <Layers size={17} className="mt-0.5 shrink-0 text-teal-dark" aria-hidden="true" />
+                <div>
+                  <p class="font-semibold text-navy">Ad Unit Inventory &amp; Placements</p>
+                  <p class="text-[0.8rem] text-muted">Header, in-article, sidebar, sticky &amp; interstitial slots</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 rounded-lg border border-teal/35 bg-teal-tint/45 p-3.5">
+                <Code2 size={17} className="mt-0.5 shrink-0 text-teal-dark" aria-hidden="true" />
+                <div>
+                  <p class="font-semibold text-navy">Clean GPT Tag Engine</p>
+                  <p class="text-[0.8rem] text-muted">Async loading, desktop/mobile size mapping, ads.txt ready</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-lg border border-border bg-white p-3 text-center">
+                  <p class="font-semibold text-navy">Direct Deals</p>
+                  <p class="mt-0.5 text-[0.75rem] text-muted">Sponsorships &amp; house ads</p>
+                </div>
+                <div class="rounded-lg border border-border bg-white p-3 text-center">
+                  <p class="font-semibold text-teal-dark">Backfill Demand</p>
+                  <p class="mt-0.5 text-[0.75rem] text-muted">AdSense &amp; AdX backup</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between rounded-lg bg-navy px-4 py-3 text-white">
+                <span class="inline-flex items-center gap-2 font-medium text-[0.8125rem]">
+                  <TrendingUp size={15} className="text-teal-light" aria-hidden="true" />
+                  <span>Structured Live Reporting</span>
+                </span>
+                <span class="rounded bg-white/12 px-2 py-0.5 text-[0.6875rem] font-semibold text-teal-light">
+                  QA Verified
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Step Setup Pipeline -->
+  <section id="process" class="bg-surface py-16 md:py-22 scroll-mt-20">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="End-to-End Delivery"
+        title="Five steps from registration to live ad monetization"
+        description="Everything is structured, tested, and handed over cleanly so your team can manage campaigns and monitor revenue without guesswork."
+      />
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+        {setupSteps.map((item) => (
+          <div class="rounded-xl border border-border bg-white p-6">
+            <span class="inline-flex rounded-md bg-teal-tint px-2.5 py-1 font-display text-[0.8125rem] font-bold text-teal-dark">
+              {item.step}
+            </span>
+            <h3 class="mt-4 text-[1.05rem] font-semibold leading-snug text-navy">{item.title}</h3>
+            <p class="mt-2 text-[0.875rem] leading-relaxed text-muted">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Capabilities -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="What Is Included"
+        title="Complete Google Ad Manager setup features"
+        description="Practical technical setup tailored to publishers, news portals, blogs, and content-driven websites."
+      />
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {service.capabilities.map((cap, idx) => (
+          <div class="rounded-xl border border-border bg-white p-6 sm:p-7 hover:border-teal/50 transition-colors">
+            <span class="font-display text-[0.8125rem] font-bold text-teal-dark">0{idx + 1}</span>
+            <h3 class="mt-2 text-[1.125rem] font-semibold text-navy">{cap.title}</h3>
+            <p class="mt-2.5 text-[0.9125rem] leading-relaxed text-muted">{cap.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables & Ideal Fit -->
+  <section class="bg-surface py-16 md:py-20 border-y border-border">
+    <div class="container-site grid gap-8 lg:grid-cols-2">
+      <div class="rounded-xl border border-border bg-white p-7 sm:p-8">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-tint text-teal-dark">
+            <FileCheck2 size={20} strokeWidth={1.85} aria-hidden="true" />
+          </span>
+          <h2 class="text-[1.375rem] font-bold text-navy">Deliverables Included</h2>
+        </div>
+        <ul class="mt-6 space-y-3 text-[0.9375rem] text-ink">
+          {service.deliverables.map((item) => (
+            <li class="flex items-start gap-3">
+              <Check size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-border bg-white p-7 sm:p-8">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-navy text-white">
+            <Globe size={20} strokeWidth={1.85} aria-hidden="true" />
+          </span>
+          <h2 class="text-[1.375rem] font-bold text-navy">Ideal For Publishers &amp; Brands</h2>
+        </div>
+        <ul class="mt-6 space-y-3 text-[0.9375rem] text-ink">
+          {service.idealFor.map((item) => (
+            <li class="flex items-start gap-3">
+              <Check size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 flex items-start gap-2.5 rounded-lg bg-surface p-3.5 text-[0.8125rem] text-muted">
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+          <span>Note: AdSense and Ad Exchange account approvals remain subject to Google’s publisher review and policies.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundle Banner: Custom Ad Templates -->
+  <section class="bg-white py-14 md:py-16">
+    <div class="container-site">
+      <div class="rounded-xl border border-teal/40 bg-teal-tint/45 p-7 sm:p-9 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-start gap-4 max-w-2xl">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
+            <LayoutTemplate size={22} strokeWidth={1.85} aria-hidden="true" />
+          </span>
+          <div>
+            <p class="eyebrow mb-1.5">Recommended Pairing</p>
+            <h2 class="text-[1.375rem] font-bold text-navy">
+              Stand out with Custom Ad Manager Templates
+            </h2>
+            <p class="mt-1.5 text-[0.9375rem] text-muted">
+              Pair your GAM setup with parallax scroll-reveal units, welcome interstitials, autoplay video boxes, and YouTube slideshow formats with dynamic headlines.
+            </p>
+          </div>
+        </div>
+        <a href="/ad-manager-templates" class="btn-primary shrink-0">
+          <span>Explore Ad Templates</span>
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-surface py-16 md:py-22 border-t border-border">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="FAQ"
+        title="Common questions about GAM setup"
+        align="center"
+      />
+      <div class="mx-auto mt-10 max-w-3xl">
+        <FAQAccordion items={gamFaqs} />
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Ready to launch Google Ad Manager cleanly?"
+    description="Share your website URL and monetization goals. We will outline the right ad unit inventory, backup configuration, and setup timeline."
+    primaryLabel="Request GAM Setup Quote"
+    primaryHref={ctaHref}
+    secondaryLabel="View Ad Templates"
+    secondaryHref="/ad-manager-templates"
+  />
+</MainLayout>

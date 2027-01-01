@@ -23,6 +23,8 @@ import {
   FileSpreadsheet,
   GitBranch,
   Layers,
+  LayoutTemplate,
+  Megaphone,
   MessageSquareOff,
   Scale,
   ShieldCheck,
@@ -71,6 +73,9 @@ const challenges = [
       'Informal processes that worked with a small team quickly break down across new branches, warehouses, or markets.',
   },
 ];
+
+const coreServices = SERVICES.slice(0, 5);
+const adServices = SERVICES.slice(5);
 
 const consultancyCapabilities = [
   'Business process analysis & bottleneck mapping',
@@ -234,7 +239,7 @@ const industryIcons = {
       </div>
 
       <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {SERVICES.map((service) => (
+        {coreServices.map((service) => (
           <ServiceCard service={service} />
         ))}
 
@@ -258,6 +263,62 @@ const industryIcons = {
               <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
+        </div>
+      </div>
+
+      <!-- Publisher & Ad Monetization Services Highlight -->
+      <div class="mt-12 rounded-xl border border-border bg-surface p-7 sm:p-9">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-border pb-6">
+          <div>
+            <p class="eyebrow mb-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+              <span>Publisher &amp; Ad Monetization</span>
+            </p>
+            <h3 class="text-[1.45rem] font-bold text-navy">
+              Google Ad Manager Setup &amp; Custom Rich-Media Templates
+            </h3>
+          </div>
+          <p class="text-[0.875rem] text-muted max-w-sm">
+            End-to-end ad stack setup and high-impact custom creative formats for digital publishers.
+          </p>
+        </div>
+
+        <div class="mt-7 grid gap-6 md:grid-cols-2">
+          {adServices.map((service) => {
+            const AdIcon = service.icon === 'megaphone' ? Megaphone : LayoutTemplate;
+            return (
+              <div class="flex flex-col rounded-xl border border-border bg-white p-6 sm:p-7 hover:border-teal/60 transition-colors">
+                <div class="flex items-center gap-3.5">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
+                    <AdIcon size={20} strokeWidth={1.85} aria-hidden="true" />
+                  </span>
+                  <h4 class="text-[1.15rem] font-bold text-navy">
+                    <a href={service.href} class="hover:text-teal-dark transition-colors">
+                      {service.name}
+                    </a>
+                  </h4>
+                </div>
+                <p class="mt-3 text-[0.925rem] leading-relaxed text-muted">{service.summary}</p>
+                <ul class="mt-4 space-y-1.5 text-[0.875rem] text-ink">
+                  {service.highlights.map((item) => (
+                    <li class="flex items-start gap-2">
+                      <Check size={15} strokeWidth={2.2} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-auto pt-5">
+                  <a
+                    href={service.href}
+                    class="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-teal-dark hover:text-navy transition-colors"
+                  >
+                    <span>Explore {service.shortName}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
