@@ -7,6 +7,7 @@ export interface NavItem {
 
 export const SITE = {
   name: 'BizProSolution',
+  legalEntity: 'BizPro Solution',
   tagline: 'Smart Solutions. Better Business.',
   domain: 'https://bizprosolution.com',
   email: 'info@bizprosolution.com',
