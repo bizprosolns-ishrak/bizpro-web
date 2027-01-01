@@ -4,6 +4,12 @@
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["global_fetch_strictly_public"],
   "keep_vars": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://bizprosolution.com,https://www.bizprosolution.com",
+    "CONTACT_FROM_EMAIL": "no-reply@bizprosolution.com",
+    "CONTACT_TO_EMAIL": "info@bizprosolution.com",
+    "EMAIL_PROVIDER": "resend"
+  },
   "observability": {
     "enabled": true,
     "logs": {
