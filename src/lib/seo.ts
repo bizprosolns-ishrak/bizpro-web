@@ -36,10 +36,18 @@ export function buildOrganizationSchema(): Record<string, unknown> {
     slogan: SITE.tagline,
     description: SITE.description,
     email: SITE.email,
+    telephone: SITE.contact.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'H11, R1, Banasree, Rampura',
+      addressLocality: 'Dhaka',
+      addressCountry: 'BD',
+    },
     areaServed: ['BD', 'Worldwide'],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
+      telephone: SITE.contact.phone,
       email: SITE.email,
       availableLanguage: ['English'],
     },

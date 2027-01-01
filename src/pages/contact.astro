@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import ContactForm from '@/components/ContactForm';
 import { SITE } from '@/data/site';
 import { buildBreadcrumbSchema } from '@/lib/seo';
-import { Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { Clock, Globe, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
@@ -83,26 +83,46 @@ const breadcrumbs = [
               </div>
 
               <div class="flex items-start gap-3">
-                <Phone size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+                <Phone size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
                 <div>
                   <p class="font-semibold text-navy">Phone</p>
-                  <p class="text-muted">{SITE.contact.phonePlaceholder}</p>
+                  <a
+                    href={`tel:${SITE.contact.phone}`}
+                    class="text-teal-dark hover:underline"
+                  >
+                    {SITE.contact.phone}
+                  </a>
                 </div>
               </div>
 
               <div class="flex items-start gap-3">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+                <MessageCircle size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
+                <div>
+                  <p class="font-semibold text-navy">WhatsApp</p>
+                  <a
+                    href={SITE.contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-teal-dark hover:underline"
+                  >
+                    {SITE.contact.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <MapPin size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
                 <div>
                   <p class="font-semibold text-navy">Office Address</p>
-                  <p class="text-muted">{SITE.contact.addressPlaceholder}</p>
+                  <p class="text-muted">{SITE.contact.address}</p>
                 </div>
               </div>
 
               <div class="flex items-start gap-3">
-                <Clock size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+                <Clock size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden="true" />
                 <div>
                   <p class="font-semibold text-navy">Business Hours</p>
-                  <p class="text-muted">{SITE.contact.businessHoursPlaceholder}</p>
+                  <p class="text-muted">{SITE.contact.businessHours}</p>
                 </div>
               </div>
             </div>

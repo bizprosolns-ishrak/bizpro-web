@@ -1,7 +1,7 @@
 ---
 import BrandLogo from '@/components/BrandLogo.astro';
 import { FOOTER_LINKS, SITE } from '@/data/site';
-import { Mail, Globe, MapPin, Phone } from 'lucide-react';
+import { Mail, Globe, MapPin, Phone, MessageCircle, Clock } from 'lucide-react';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -29,13 +29,29 @@ const currentYear = new Date().getFullYear();
             <Globe size={15} className="shrink-0 text-teal-light" aria-hidden="true" />
             <span>{SITE.contact.serviceArea}</span>
           </div>
-          <div class="flex items-start gap-2.5 text-white/60">
-            <Phone size={15} className="shrink-0 mt-0.5 text-teal-light/80" aria-hidden="true" />
-            <span>{SITE.contact.phonePlaceholder}</span>
+          <a
+            href={`tel:${SITE.contact.phone}`}
+            class="flex items-center gap-2.5 hover:text-white transition-colors"
+          >
+            <Phone size={15} className="shrink-0 text-teal-light" aria-hidden="true" />
+            <span>{SITE.contact.phone}</span>
+          </a>
+          <a
+            href={SITE.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 hover:text-white transition-colors"
+          >
+            <MessageCircle size={15} className="shrink-0 text-teal-light" aria-hidden="true" />
+            <span>WhatsApp: {SITE.contact.phone}</span>
+          </a>
+          <div class="flex items-start gap-2.5">
+            <MapPin size={15} className="shrink-0 mt-0.5 text-teal-light" aria-hidden="true" />
+            <span>{SITE.contact.address}</span>
           </div>
-          <div class="flex items-start gap-2.5 text-white/60">
-            <MapPin size={15} className="shrink-0 mt-0.5 text-teal-light/80" aria-hidden="true" />
-            <span>{SITE.contact.addressPlaceholder}</span>
+          <div class="flex items-center gap-2.5">
+            <Clock size={15} className="shrink-0 text-teal-light" aria-hidden="true" />
+            <span>{SITE.contact.businessHours}</span>
           </div>
         </div>
       </div>

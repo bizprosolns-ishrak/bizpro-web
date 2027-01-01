@@ -13,13 +13,13 @@ export const SITE = {
   defaultLocale: 'en',
   description:
     'BizProSolution is a business consultancy and technology solutions partner helping SMEs and growing organizations in Bangladesh and international markets streamline operations, implement ERP and CRM systems, and build practical software.',
-  // Editable placeholders — update with verified business details before launch.
   contact: {
     email: 'info@bizprosolution.com',
-    phonePlaceholder: '[Phone number — to be configured]',
-    addressPlaceholder: '[Office address — to be configured]',
+    phone: '+8801534505170',
+    whatsappUrl: 'https://wa.me/8801534505170',
+    address: 'H11, R1, Banasree, Rampura, Dhaka',
     serviceArea: 'Bangladesh & International Markets',
-    businessHoursPlaceholder: '[Business hours — e.g., Sun–Thu, 9:00 AM–6:00 PM BST]',
+    businessHours: 'Sat-Thu, 9:00 AM-6:00 PM',
   },
   social: [
     // Replace "#" with verified official profile URLs when available.
