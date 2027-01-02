@@ -3,6 +3,12 @@ export interface ServiceCapability {
   description: string;
 }
 
+export interface ServiceImpact {
+  metric: string;
+  label: string;
+  description: string;
+}
+
 export interface ServicePillar {
   slug: string;
   href: string;
@@ -16,6 +22,7 @@ export interface ServicePillar {
   highlights: string[];
   challenges: string[];
   capabilities: ServiceCapability[];
+  businessImpact?: ServiceImpact[];
   deliverables: string[];
   idealFor: string[];
   serviceType: string;
@@ -151,6 +158,26 @@ export const SERVICES: ServicePillar[] = [
       'Role-based access controls and approval workflow design',
       'End-user training materials and post-launch stabilization support',
     ],
+    businessImpact: [
+      {
+        metric: 'Hours → Minutes',
+        label: 'Faster Reporting & Reconciliation',
+        description:
+          'Generate invoices, stock summaries, and financial statements in minutes instead of spending hours stitching spreadsheets together.',
+      },
+      {
+        metric: '20–30%*',
+        label: 'Potential Admin Cost Reduction',
+        description:
+          'Cutting duplicate data entry, billing mistakes, and manual rework helps many growing companies reduce routine administrative expenses by roughly 20–30%.*',
+      },
+      {
+        metric: '1–2 Staff',
+        label: 'Leaner Day-to-Day Control',
+        description:
+          'With connected sales, inventory, and accounting workflows, one or two organized employees can coordinate operations that previously took multiple manual roles.',
+      },
+    ],
     idealFor: [
       'Trading, distribution, retail, and light manufacturing businesses',
       'Finance and accounts teams spending too much time on manual reconciliation',
@@ -219,6 +246,26 @@ export const SERVICES: ServicePillar[] = [
       'Practical sales activity and pipeline reporting views',
       'Team onboarding focused on daily adoption habits',
     ],
+    businessImpact: [
+      {
+        metric: 'Hours → Minutes',
+        label: 'Instant Pipeline Visibility',
+        description:
+          'Review active leads, pending proposals, and sales performance in minutes instead of chasing status updates across chats and spreadsheets.',
+      },
+      {
+        metric: '20–30%*',
+        label: 'Potential Sales-Ops Efficiency',
+        description:
+          'Structured tracking and reminders reduce wasted manual coordination and lost follow-ups, supporting leaner sales-support expenses.*',
+      },
+      {
+        metric: '1–2 Staff',
+        label: 'Centralized Lead Management',
+        description:
+          'One or two dedicated coordinators can manage incoming enquiries, assignment rules, and follow-up schedules cleanly across the entire team.',
+      },
+    ],
     idealFor: [
       'B2B service providers, distributors, and corporate sales teams',
       'Growing organizations losing visibility over inbound enquiries',
@@ -281,6 +328,26 @@ export const SERVICES: ServicePillar[] = [
       'Documented automated workflows with validation and error handling',
       'Notification templates and escalation rules',
       'Handover notes so teams understand and govern each automation',
+    ],
+    businessImpact: [
+      {
+        metric: 'Hours → Minutes',
+        label: 'Eliminate Repetitive Tasks',
+        description:
+          'Convert recurring data processing, approval routing, and scheduled reporting from hours of manual effort into automated flows completed in minutes.',
+      },
+      {
+        metric: '20–30%*',
+        label: 'Lower Operational Overhead',
+        description:
+          'Removing repetitive clerical work and manual transcription errors helps businesses lower routine administrative costs by an estimated 20–30%.*',
+      },
+      {
+        metric: '1–2 Staff',
+        label: 'Scale Without Heavy Hiring',
+        description:
+          'Handle rising order, approval, and reporting volumes cleanly with a lean team overseeing exceptions rather than copying data by hand.',
+      },
     ],
     idealFor: [
       'Operations and finance teams bogged down by recurring spreadsheet work',

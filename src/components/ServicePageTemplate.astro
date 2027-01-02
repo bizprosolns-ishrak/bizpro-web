@@ -133,6 +133,40 @@ const schemas = [
     </div>
   </section>
 
+  <!-- Business Impact & Cost Efficiency (ERP / CRM / Automation) -->
+  {service.businessImpact && service.businessImpact.length > 0 && (
+    <section class="bg-navy py-16 md:py-20 text-white">
+      <div class="container-site">
+        <SectionHeading
+          eyebrow="Cost & Time Efficiency"
+          title="Why businesses see rapid operational value"
+          description="Practical software pays for itself when routine work takes minutes, repetitive tasks disappear, and lean teams stay in full control."
+          theme="dark"
+        />
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {service.businessImpact.map((item) => (
+            <div class="rounded-xl border border-white/12 bg-white/[0.04] p-7">
+              <p class="font-display text-[1.75rem] sm:text-[2rem] font-bold tracking-[-0.025em] text-teal-light leading-tight">
+                {item.metric}
+              </p>
+              <h3 class="mt-2.5 text-[1.0625rem] font-semibold text-white">
+                {item.label}
+              </h3>
+              <p class="mt-2 text-[0.9rem] leading-relaxed text-white/75">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-6 text-[0.78rem] text-white/55">
+          *Illustrative efficiency benchmarks. Actual time, staffing, and expense reductions depend on current manual workload, team size, and implementation scope.
+        </p>
+      </div>
+    </section>
+  )}
+
   <!-- Capabilities Grid -->
   <section id="capabilities" class="bg-white py-16 md:py-24 scroll-mt-24">
     <div class="container-site">
